@@ -1,8 +1,8 @@
 # FiscalNode Email Security Checker
 
-Free browser-based lookup preview for emailcheck.fiscalnode.co.uk. Open [public/index.html](public/index.html) in a browser. No build, dependencies or account required.
+Free browser-based [email security checker](https://emailcheck.fiscalnode.co.uk). Open [public/index.html](public/index.html) in a browser. No build, dependencies or account required.
 
-The preview assesses incoming mail routes and sender rules. It gives an overall impersonation assessment. It does not test delivery, send email or generate reports.
+The checker assesses incoming mail routes and sender rules. It gives an overall impersonation assessment. It generates printable and copyable reports without sending email or testing delivery.
 
 ## Overall rating
 

@@ -6,7 +6,7 @@
 
 **Upload folder** — [public/](public/) only, with index.html at the site root
 
-The owner controls publication. Preparing the folder, running the local checks and pushing to GitHub do not deploy anything. The site retains its preview label. No server code, credentials, environment variables, build command or separate package are needed.
+The owner controls publication. Preparing the folder, running the local checks and pushing to GitHub do not deploy anything. For updates to fiscalnode-emailcheck, use Create deployment → Production and upload the verified release ZIP. Keep the existing custom domain attached. No server code, credentials, environment variables, build command or separate package are needed.
 
 ## 1. Check the release locally
 
@@ -31,13 +31,13 @@ Check that each command succeeds. The last command checks the public folder agai
 3. For a new project, open Workers & Pages → Create application → Pages → drag and drop. Use the suggested name if available. Drop **only the public folder**. Confirm that index.html, _headers, the stylesheet, logo and seven JavaScript files are included. Leave analytics, script injection and automatic deployments off.
 4. Deploying makes the site publicly reachable on the assigned pages.dev address. Record the actual project name, assigned hostname, production deployment ID and Git revision privately in .local/release/. Check the assigned address before attaching the custom domain. Pause if the site, styles or scripts fail to load.
 5. In the project, open [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) → Set up a custom domain. Enter **emailcheck.fiscalnode.co.uk**. Associate it through Pages first. Review the proposed CNAME for emailcheck against the actual Pages address. With a Cloudflare-managed zone the dashboard can create it on confirmation. Stop if it proposes replacing an existing route or changing anything outside this hostname. Leave the apex, nameservers and email records unchanged.
-6. Wait for the domain to become active and for HTTPS to work. Keep the preview label through verification.
+6. Wait for the domain to become active and for HTTPS to work.
 
 ## 3. Verify the published release
 
 Run `node qa/pages.cjs --live` from the same checkout after the hostname is active. This performs read-only HTTPS requests to the fixed target, without redirects or domain searches. It compares the response status, content type, [security headers](https://developers.cloudflare.com/pages/configuration/headers/) and exact asset bytes. Cloudflare consumes _headers as configuration. The verifier does not fetch it as a web page. If it reports a difference, check the uploaded revision, response transformations and cache before proceeding.
 
-Complete the [manual launch checklist](qa/launch.md). In particular, check a physical phone, a non-Chromium browser and a screen reader. Try example.com and verify that the browser talks directly to Cloudflare DNS. Confirm that neither the page address nor the enquiry link contains the checked domain. Inspect print and copy output. Leave the public announcement and removal of the preview label for owner approval.
+Complete the [manual launch checklist](qa/launch.md). In particular, check a physical phone, a non-Chromium browser and a screen reader. Try example.com and verify that the browser talks directly to Cloudflare DNS. Confirm that neither the page address nor the enquiry link contains the checked domain. Inspect print and copy output. Confirm the live heading reads EMAIL SECURITY CHECKER.
 
 ## 4. Recovery
 

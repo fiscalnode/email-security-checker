@@ -1,6 +1,6 @@
 # Stage 6 · Local release checks
 
-The static preview passed the local checks below. The owner controls deployment. The production address and its actual headers have not been verified.
+The site passed the local checks below. The owner controls deployment. Verify the live address and headers after each release.
 
 ## Results
 
@@ -32,7 +32,7 @@ node qa/browser.cjs chrome
 ## Before public announcement
 
 1. Check keyboard navigation with a screen reader and test a physical phone, including the manual copy fallback and print preview. Check a non-Chromium browser.
-2. At owner deployment, publish only public/ including _headers. Leave analytics and automatic deploys off. The page still displays the preview label.
+2. At owner deployment, publish only public/ including _headers. Leave analytics and automatic deploys off.
 3. On the intended HTTPS hostname, confirm the certificate, response headers, static assets and browser console. Check that no extra scripts or tracking requests were introduced by hosting.
 4. Manually try example.com and confirm the browser reaches Cloudflare DNS directly. Verify the result and technical appendix, retry after a lost connection, and confirm the fixed contact link carries no result data.
-5. Keep the preview label until the live checks pass and the owner approves public release.
+5. Check the production page has no preview label.

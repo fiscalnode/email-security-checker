@@ -6,6 +6,10 @@ const site = path.join(__dirname,'../public');
 const read = file => fs.readFileSync(path.join(site,file),'utf8');
 const html = read('index.html');
 
+test('production heading has no preview label', () => {
+  assert.match(html, /<strong>EMAIL SECURITY CHECKER<\/strong>/);
+  assert.doesNotMatch(html, /\bpreview\b/i);
+});
 test('Pages publishes only referenced site assets and response rules', () => {
   const assets = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
   assert.ok(assets.every(file => /^[a-z0-9.-]+$/.test(file)));
