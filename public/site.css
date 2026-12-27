@@ -44,3 +44,13 @@ nav{gap:6px;min-height:68px}
 .hero p{font-size:17px}
 }
 @media(max-width:510px){.box{display:grid;grid-template-columns:100%}}
+article{padding:24px 0;border-top:1px solid #dce5ee}
+article h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+article h3 span{font-size:14px;padding:4px 12px;border-radius:20px;background:#edf1f6;text-transform:capitalize}
+.good{color:#096044;background:#dcf6eb}
+.improve{color:#804900;background:#fff1ce}
+.problem{color:#962835;background:#ffe6e6}
+article p{margin:8px 0}
+article b{display:inline-block;min-width:142px;color:#102442}
+article details,#retry{margin-top:14px}
+@media(max-width:640px){article b{display:block}article p{margin:14px 0}}

@@ -9,6 +9,7 @@
 <link rel="icon" href="fn.png">
 <link rel="stylesheet" href="site.css">
 <script defer src="dns.js"></script>
+<script defer src="checks.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -22,12 +23,12 @@
 <div>
 <strong>EMAIL SECURITY CHECKER &nbsp; / &nbsp; PREVIEW</strong>
 <h1>Check your business<br><em>email domain.</em></h1>
-<p>See where your incoming email goes and which public records your domain publishes. Free, with no sign-up.</p>
+<p>Check where incoming mail goes and who can send email for your domain. Free, with no sign-up.</p>
 <form autocomplete="off">
 <label for="domain">Domain, website or email address</label>
 <div class="box"><input id="domain" required spellcheck="false" autocapitalize="none" placeholder="example.com" aria-describedby="privacy error"><button>Check domain &nbsp; →</button></div>
 <div id="error" role="alert"></div>
-<small id="privacy">Your browser sends only the domain to <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare’s DNS service</a> to look up public records. FiscalNode doesn’t receive or save your search.</small>
+<small id="privacy">Your browser sends the domain and related record names to <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare’s DNS service</a> to look up public records. FiscalNode doesn’t receive or save your search.</small>
 </form>
 <noscript>Enable JavaScript to look up a domain.</noscript>
 </div>
@@ -56,7 +57,7 @@
 </section>
 <section class="wrap lower" id="how">
 <div><h2>How it works</h2>
-<p>We look up two kinds of public Domain Name System (DNS) records. Mail exchange records show where to route mail. Text records can include rules about who may send it.</p>
+<p>We read public Domain Name System (DNS) records. Mail exchange (MX) records direct incoming mail. The Sender Policy Framework (SPF) tells recipients which services may send mail using your domain as the return address.</p>
 <p>This preview doesn’t yet assess whether someone could impersonate your business. It never sends email or accesses your inbox.</p></div>
 <div><h2>Want a hand?</h2>
 <p>FiscalNode can review your email setup, help fix issues or provide ongoing IT support. Your search stays separate from your enquiry.</p>

@@ -1,5 +1,5 @@
 'use strict';
-const lookup = resolver();
+let lookup = resolver();
 const select = id => document.getElementById(id);
 const form = document.querySelector('form');
 const input = select('domain');
@@ -16,40 +16,61 @@ function line(parent, tag, text) {
   return node;
 }
 
+function show(title, checkResult, answer) {
+  const {state, found, why, next, details} = checkResult;
+  const card = line(records, 'article', '');
+  const header = line(card, 'h3', title);
+  const badge = line(header, 'span', state);
+  badge.className = state.replace(' ', '-');
+  for (const [label, text] of [['What we found',found],['Why it matters',why],['Next step',next]]) {
+    const paragraph = line(card, 'p', '');
+    line(paragraph,'b',label + '  ');
+    paragraph.append(text);
+  }
+  const raw = details ?? answer.records.map(row => row.raw).join('\n');
+  if (raw) {
+    const section = line(card, 'details', '');
+    line(section, 'summary', 'Technical details');
+    line(section, 'pre', raw.length > 8192 ? raw.slice(0,8192) + '… [shortened]' : raw);
+  }
+}
+
 async function check(domain) {
   current = domain;
   results.hidden = false;
   retry.hidden = true;
   button.disabled = true;
   select('heading').textContent = domain;
-  select('status').textContent = 'Looking up public records…';
+  const status = select('status');
+  status.textContent = 'Looking up public records…';
   records.replaceChildren();
   results.focus();
-  const answers = await Promise.all(['MX','TXT'].map(type => lookup(domain, type)));
-  const missing = answers.some(answer => answer.state === 'missing');
-  const conflict = missing && answers.some(answer => ['found','empty'].includes(answer.state));
-  const failed = conflict || answers.some(answer => answer.state === 'unknown');
-  select('status').textContent = failed ? "We couldn't check this. Try again in a moment."
-    : missing ? 'This domain doesn’t exist. Check the spelling and try again.'
-    : 'These records alone can’t tell us whether someone can impersonate your business.';
-  if (!missing) answers.forEach(({state, records: rows, time}, index) => {
-    const name = index ? 'Text records (TXT)' : 'Mail exchange records (MX)';
-    const description = state === 'unknown' ? "We couldn't check this"
-      : state === 'empty' ? 'None found' : rows.length + ' found';
-    line(records, 'h3', name + ' — ' + description);
-    if (rows.length) {
-      const details = line(records, 'details', '');
-      line(details, 'summary', 'Technical details');
-      const raw = rows.map(row => row.raw).join('\n');
-      line(details, 'pre', raw.length > 4096 ? raw.slice(0,4096) + '… [shortened]' : raw);
+  try {
+    const answers = await Promise.all(['MX','TXT'].map(type => lookup(domain, type)));
+    if (answers.every(answer => answer.state === 'missing')) {
+      status.textContent = 'This domain doesn’t exist. Check the spelling and try again.';
+    } else if (answers.some(answer => answer.state === 'missing')) {
+      status.textContent = "We couldn't check this. The lookups didn’t confirm whether this domain exists.";
+      retry.hidden = false;
+    } else {
+      const [incoming, outgoing] = await Promise.all([
+        mailChecks.mx(domain, answers[0], lookup), mailChecks.spf(domain, answers[1], lookup)
+      ]);
+      status.textContent = 'Can someone impersonate your business? These two checks alone can’t tell us. They don’t cover lookalike domains or compromised accounts.';
+      show('Mail exchange (MX)', incoming, answers[0]);
+      show('Sender Policy Framework (SPF)', outgoing, answers[1]);
+      retry.hidden = !(incoming.retry || outgoing.retry);
     }
-    line(records, 'small', new Date(time).toLocaleString('en-GB'));
-  });
-  line(records, 'p', 'DNS changes can take time to appear. Reload the page for a fresh lookup.');
-  retry.hidden = !failed;
-  button.disabled = false;
+    const time = Math.min(...answers.map(answer => answer.time));
+    line(records, 'small', 'Checked ' + new Date(time).toLocaleString('en-GB') +
+      ' local time. DNS changes can take time to appear. Reload for a fresh lookup.');
+  } catch {
+    status.textContent = "We couldn't check this. Try again in a moment.";
+    retry.hidden = false;
+  } finally {
+    button.disabled = false;
+  }
 }
-
 form.addEventListener('submit', event => {
   event.preventDefault();
   select('error').textContent = '';
@@ -65,7 +86,7 @@ form.addEventListener('submit', event => {
     input.focus();
   }
 });
-retry.onclick = () => check(current);
+retry.onclick = () => { lookup = resolver(); check(current); };
 
 input.addEventListener('paste', event => {
   const text = event.clipboardData?.getData('text');

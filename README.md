@@ -2,13 +2,20 @@
 
 Free browser-based lookup preview for emailcheck.fiscalnode.co.uk. Open [public/index.html](public/index.html) in a browser. No build, dependencies or account required.
 
-The preview retrieves mail exchange (MX) and text (TXT) records only. It does not evaluate authentication, score domains or generate reports. A record count alone is not a security assessment.
+The preview assesses incoming mail routes and sender rules. It does not score domains, test delivery, send email or generate reports. DKIM and DMARC checks are still pending.
+
+## What the results mean
+
+- Mail exchange (MX) checks recognise Microsoft 365 and Google Workspace destinations, [explicit refusal of mail](https://www.rfc-editor.org/rfc/rfc7505#section-3) and [fallback to domain addresses](https://www.rfc-editor.org/rfc/rfc5321#section-5.1). A listed destination does not establish that a server is working.
+- [Sender Policy Framework (SPF)](https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4) checks inspect the published rule for the return address. A missing rule is an improvement opportunity. Duplicates, broken links, cycles and unrestricted sending are problems. A soft fail is accepted.
+- This is a static review. It follows includes and redirects assuming earlier sender-specific matches miss. The ten-term budget counts repeated terms even when DNS responses are cached. Actual senders may match sooner. Macros and sender-dependent reverse lookups can leave the result unknown.
+- Empty address responses are counted separately for IPv4 and IPv6. The warning uses the larger count. The review counts the MX query itself and does not expand every mail host into address queries, so the empty lookup count is a lower bound. It does not simulate an individual receiving server.
 
 ## Development
 
 Run `node --test` with Node 24. The tests use fixed responses and make no network requests. For a manual check enter example.com, expand Technical details and retry a failed request after restoring connectivity.
 
-The browser sends the extracted domain to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
+The browser sends the extracted domain and names referenced by sender rules to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
 
 ## Hosting plan
 

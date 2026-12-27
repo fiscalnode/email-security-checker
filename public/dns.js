@@ -36,8 +36,19 @@ function joinTxt(raw) {
   return parts.map(part => part.slice(1,-1).replace(/\\(["\\])/g, '$1')).join('');
 }
 
-const codes = { MX: 15, TXT: 16 };
+const codes = { A: 1, AAAA: 28, MX: 15, TXT: 16 };
 const normal = name => name.toLowerCase().replace(/\.$/, '');
+
+function validIPv4(value) {
+  return value.split('.').length === 4 &&
+    value.split('.').every(n => /^(0|[1-9]\d{0,2})$/.test(n) && Number(n) <= 255);
+}
+
+function validIPv6(value) {
+  if (!/^[a-f0-9:.]+$/i.test(value)) return false;
+  try { return new URL('https://[' + value + ']').hostname.startsWith('['); }
+  catch { return false; }
+}
 
 function parseResponse(body, name, type) {
   const question = body.Question?.[0];
@@ -60,6 +71,8 @@ function parseResponse(body, name, type) {
     }
     if (row.type !== codes[type] || body.Status === 3) throw Error();
     if (type === 'MX' && !/^\d{1,5}\s+[\w.-]+$/.test(row.data)) throw Error();
+    if (type === 'A' && !validIPv4(row.data)) throw Error();
+    if (type === 'AAAA' && !validIPv6(row.data)) throw Error();
     records.push({ raw: row.data, value: type === 'TXT' ? joinTxt(row.data) : row.data });
   }
   if (body.Status === 3 && seen.size) throw Error();
@@ -103,4 +116,4 @@ function resolver(request = fetch, timeout = 6000) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { domainOf, resolver };
+if (typeof module !== 'undefined') module.exports = { domainOf, resolver, validIPv4, validIPv6 };
