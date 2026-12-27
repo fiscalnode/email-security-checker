@@ -45,6 +45,12 @@ test('search and sharing describe only the public homepage', () => {
   assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),[home]);
   assert.match(read('404.html'), /name="robots" content="noindex"/);
 });
+test('Bing ownership verification appears once in the homepage head', () => {
+  const [head,body] = html.split('</head>');
+  assert.equal(head.match(/name="msvalidate\.01"/g)?.length,1);
+  assert.match(head,/<meta name="msvalidate\.01" content="[A-F0-9]{32}" \/>/);
+  assert.doesNotMatch(body,/msvalidate\.01/);
+});
 test('support drafts have separate topics and only one recipient', () => {
   const drafts = [...html.matchAll(/href="(mailto:[^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
   assert.deepEqual(drafts.map(d=>d.searchParams.get('subject')),['Email security review quote','Ongoing IT support']);
