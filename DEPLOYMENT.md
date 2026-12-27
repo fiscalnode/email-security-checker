@@ -35,7 +35,7 @@ Check that each command succeeds. The last command checks the public folder agai
 
 ## 3. Verify the published release
 
-Run `node qa/pages.cjs --live` from the same checkout after the hostname is active. This performs read-only HTTPS requests to the fixed target, without redirects or domain searches. It compares the response status, content type, [security headers](https://developers.cloudflare.com/pages/configuration/headers/) and exact asset bytes. Cloudflare consumes _headers as configuration. The verifier does not fetch it as a web page. If it reports a difference, check the uploaded revision, response transformations and cache before proceeding.
+Run `node qa/pages.cjs --live` from the same checkout after the hostname is active. This performs read-only HTTPS requests to the fixed target, without redirects or domain searches. It compares the response status, content type, [security headers](https://developers.cloudflare.com/pages/configuration/headers/) and exact asset bytes. The homepage may also match the exact version with the two email obfuscation comments removed by Cloudflare. Cloudflare consumes _headers as configuration. The verifier does not fetch it as a web page. If it reports a difference, check the uploaded revision, response transformations and cache before proceeding.
 
 Complete the [manual launch checklist](qa/launch.md). In particular, check a physical phone, a non-Chromium browser and a screen reader. Try example.com and verify that the browser talks directly to Cloudflare DNS. Confirm that neither the page address nor the enquiry link contains the checked domain. Inspect print and copy output. Confirm the live heading reads EMAIL SECURITY CHECKER.
 

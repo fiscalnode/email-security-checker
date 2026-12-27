@@ -45,7 +45,16 @@ async function verify(files,request) {
       const [key,value] = rule.trim().split(/: (.*)/);
       assert.equal(response.headers.get(key),value,'Review '+key+' for '+file);
     }
-    assert.equal(hash(new Uint8Array(await response.arrayBuffer())),sha256,'Review changed content for '+file);
+    const actual = hash(new Uint8Array(await response.arrayBuffer()));
+    if (file === 'index.html' && actual !== sha256) {
+      // Cloudflare consumes these two directives around the enquiry links.
+      const html = fs.readFileSync(path.join(site,file),'utf8');
+      assert.equal(hash(html),sha256,'Review changed local homepage');
+      const served = html.replace('<!--email_off-->','').replace('<!--/email_off-->','');
+      assert.equal(actual,hash(served),'Review changed content for '+file);
+    } else {
+      assert.equal(actual,sha256,'Review changed content for '+file);
+    }
   }
 }
 

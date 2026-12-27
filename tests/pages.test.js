@@ -34,3 +34,11 @@ test('Pages verification flags changed assets, absent policy, wrong types and er
   await assert.rejects(verify(files,fixture(r=>{r.headers.set('Content-Type','text/plain');return r;})),/content type/);
   await assert.rejects(verify(files,fixture(()=>new Response(null,{status:503}))),/Unexpected response/);
 });
+test('Pages may consume only the two email protection comments',async ()=>{
+  const homepage = files.filter(f=>f.file==='index.html');
+  const html = fs.readFileSync(path.join(site,'index.html'),'utf8');
+  const served = html.replace('<!--email_off-->','').replace('<!--/email_off-->','');
+  const hosted = text=>fixture(r=>new Response(text,{headers:r.headers}));
+  await verify(homepage,hosted(served));
+  await assert.rejects(verify(homepage,hosted(served.replace('mailto:','invalid:'))),/changed content/);
+});
