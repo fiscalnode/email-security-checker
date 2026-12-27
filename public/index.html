@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://cloudflare-dns.com; base-uri 'none'; form-action 'none'">
+<title>Free email domain checker | FiscalNode</title>
+<link rel="icon" href="fn.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="dns.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="https://fiscalnode.co.uk/"><i></i>Fiscal<span>Node</span></a>
+<a class="about" href="#how">How it works</a>
+<a class="contact" href="https://fiscalnode.co.uk/contact">Contact FiscalNode ↗</a>
+</nav></header>
+<main>
+<section class="hero"><div class="wrap grid">
+<div>
+<strong>EMAIL SECURITY CHECKER &nbsp; / &nbsp; PREVIEW</strong>
+<h1>Check your business<br><em>email domain.</em></h1>
+<p>See where your incoming email goes and which public records your domain publishes. Free, with no sign-up.</p>
+<form autocomplete="off">
+<label for="domain">Domain, website or email address</label>
+<div class="box"><input id="domain" required spellcheck="false" autocapitalize="none" placeholder="example.com" aria-describedby="privacy error"><button>Check domain &nbsp; →</button></div>
+<div id="error" role="alert"></div>
+<small id="privacy">Your browser sends only the domain to <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare’s DNS service</a> to look up public records. FiscalNode doesn’t receive or save your search.</small>
+</form>
+<noscript>Enable JavaScript to look up a domain.</noscript>
+</div>
+<svg viewBox="0 0 420 360" aria-hidden="true" fill="none">
+<defs>
+<linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#498dff"/><stop offset="1" stop-color="#083dac"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c4dcff"/></linearGradient>
+</defs>
+<circle cx="210" cy="180" r="151" fill="#e2eeff"/>
+<g stroke="#99bbef" stroke-width="1.5"><circle cx="210" cy="180" r="173" stroke-dasharray="4 7"/>
+<path d="M12 160h47l40 40m308-83h-53l-30 30M45 291h46l34-34"/></g>
+<g fill="#2569dc"><circle cx="12" cy="160" r="5"/><circle cx="407" cy="117" r="5"/><circle cx="45" cy="291" r="5"/></g>
+<g transform="rotate(-9 210 180)">
+<rect x="84" y="111" width="248" height="160" rx="19" fill="#b6cff5"/>
+<rect x="84" y="102" width="248" height="160" rx="19" fill="url(#paper)" stroke="#235bb8" stroke-width="3"/>
+<path d="M89 254l97-79h45l95 79" stroke="#80a8e7" stroke-width="3"/>
+<path d="M86 119q2-17 19-17h206q17 0 19 17L220 201q-12 9-24 0Z" fill="white" stroke="#235bb8" stroke-width="3"/>
+</g>
+<path d="M301 166q26 19 66 25v41q0 53-66 83-66-30-66-83v-41q40-6 66-25Z" fill="url(#blue)" stroke="white" stroke-width="6"/>
+<path d="M272 232l21 21 39-43" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div></section>
+<section class="wrap" id="results" tabindex="-1" hidden>
+<h2 id="heading"></h2><p id="status" role="status"></p><div id="records"></div>
+<button hidden id="retry">Retry lookup</button>
+</section>
+<section class="wrap lower" id="how">
+<div><h2>How it works</h2>
+<p>We look up two kinds of public Domain Name System (DNS) records. Mail exchange records show where to route mail. Text records can include rules about who may send it.</p>
+<p>This preview doesn’t yet assess whether someone could impersonate your business. It never sends email or accesses your inbox.</p></div>
+<div><h2>Want a hand?</h2>
+<p>FiscalNode can review your email setup, help fix issues or provide ongoing IT support. Your search stays separate from your enquiry.</p>
+<a href="https://fiscalnode.co.uk/contact">Ask FiscalNode for a quote ↗</a></div>
+</section>
+</main>
+</body></html>

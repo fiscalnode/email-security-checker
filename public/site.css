@@ -1,0 +1,46 @@
+*{box-sizing:border-box}
+body{margin:0;color:#102442;font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(1152px,90%);margin:auto}
+a,em,strong{color:#114fcb;font-style:normal}
+a{font-weight:600;text-underline-offset:3px}
+nav,.brand,.box{display:flex;align-items:center}
+nav{min-height:80px;gap:32px;font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{font-weight:750;font-size:25px;letter-spacing:-1.35px;margin-right:auto;color:#0754da}
+.brand i{background:url(fn.png) center -8px/76px no-repeat;width:48px;height:43px;margin-right:7px}
+.brand span,.about{color:#102442}
+.contact{padding:9px 15px;border:1px solid #bbceea;border-radius:9px}
+.hero{background:linear-gradient(112deg,#f8fbff,#edf5ff);border-block:1px solid #dce5ee}
+.grid,.lower{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:6%;padding-block:clamp(42px,5vw,74px)}
+strong{font-size:12px;letter-spacing:1.6px}
+h1,h2{line-height:1.08;letter-spacing:-.048em;margin:16px 0}
+h1{font-size:clamp(34px,4.75vw,65px)}
+h2{font-size:28px;margin-top:0}
+p,small{color:#455b78}
+.hero p{max-width:545px;font-size:19px}
+form{margin-top:28px}
+label{font-size:14px;font-weight:650}
+.box{gap:8px;border:1px solid #aec4e2;border-radius:14px;background:white;padding:7px;margin:8px 0 12px;box-shadow:0 6px 22px #1341860d}
+input{border:none;min-width:0;flex:1;padding:10px;font:inherit;font-size:18px}
+button{background:#114fcb;color:white;font:inherit;font-weight:600;padding:13px 21px;border:none;border-radius:9px;cursor:pointer}
+button:hover{background:#083da6}
+:focus-visible{outline:3px solid #2977df;outline-offset:2px}
+small{display:block;max-width:570px}
+#error{color:#9a3019}
+svg{width:100%}
+.lower{align-items:start;gap:10%}
+#results{padding-block:36px;border-bottom:1px solid #dce5ee;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#114fcb}
+pre{white-space:pre-wrap;background:#f2f6fb;padding:12px;max-height:230px;overflow:auto}
+@media(max-width:800px){
+.grid,.lower{grid-template-columns:1fr;gap:24px}
+svg,.about{display:none}
+h1{font-size:clamp(30px,8.5vw,50px)}
+nav{gap:6px;min-height:68px}
+.brand{font-size:21px}
+.brand i{width:36px;background-size:60px;background-position:center 0;margin-right:3px}
+.contact{font-size:12px;padding:7px}
+.hero p{font-size:17px}
+}
+@media(max-width:510px){.box{display:grid;grid-template-columns:100%}}

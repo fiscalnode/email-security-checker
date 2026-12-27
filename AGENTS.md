@@ -136,3 +136,9 @@ Ask the owner before:
 - [ ] It is keyboard accessible, does not rely on colour alone and works on a phone
 - [ ] Documentation is up to date
 - [ ] Changes are committed and pushed to GitHub
+
+## Agreed project setup
+
+Match the FiscalNode homepage. Offer a free public check and optional help with fixes and ongoing IT support through the main contact page. Never gate results.
+Target Cloudflare Pages at emailcheck.fiscalnode.co.uk. Publish only public/ when the owner chooses to deploy. No automatic deployment.
+Open public/index.html to preview. Run node --test with Node 24 before committing.
