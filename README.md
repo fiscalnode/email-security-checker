@@ -47,4 +47,6 @@ See [the Stage 6 results and release checklist](qa/launch.md). Run `node qa/brow
 
 ## Hosting plan
 
+See [the owner deployment guide](DEPLOYMENT.md) for the upload procedure, local file inventory, hosted verification and rollback.
+
 The owner controls deployment. For [Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) use only the contents of public/ including _headers. No build step is required. Keep automatic Git deployments off. Associate emailcheck.fiscalnode.co.uk through [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) before configuring any required DNS record. Verify the response headers and browser lookup on the hosted site before announcing it.
