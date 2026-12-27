@@ -39,7 +39,9 @@ Run `node --test` with Node 24. The tests use fixed responses and make no networ
 
 For ambiguous input containing @, the checker treats the part before it as private. Use an explicit https:// or http:// prefix for web addresses containing @ in the path or query.
 
-The browser sends the extracted domain and related names including DKIM selectors and DMARC parent domains to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
+The browser sends the extracted domain and related names including DKIM selectors and DMARC parent domains to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The results link to [help with fixes](https://emailcheck.fiscalnode.co.uk/#help). The review quote and ongoing support links open editable email drafts with fixed text. Visitors decide what to share and whether to send. Neither the drafts nor the contact page link include search information.
+
+The homepage includes the four record explanations and common questions in HTML. The canonical link, social previews and sitemap use the public hostname. Only the homepage appears in the sitemap. Missing paths return a 404 page. There are no tracking scripts or saved results pages.
 
 ## Launch checks
 

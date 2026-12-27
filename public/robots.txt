@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emailcheck.fiscalnode.co.uk/sitemap.xml

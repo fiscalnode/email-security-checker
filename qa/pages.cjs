@@ -11,7 +11,7 @@ const site = path.join(root,'public');
 const origin = 'https://emailcheck.fiscalnode.co.uk';
 const hash = data => createHash('sha256').update(data).digest('hex');
 const git = (...args) => execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
-const types = {'.html':['text/html'],'.png':['image/png'],'.js':['text/javascript','application/javascript'],'.css':['text/css']};
+const types = {'.txt':['text/plain'],'.xml':['application/xml','text/xml'],'.html':['text/html'],'.png':['image/png'],'.js':['text/javascript','application/javascript'],'.css':['text/css']};
 
 function inventory() {
   assert.ok(!fs.lstatSync(site).isSymbolicLink(),'Unexpected public directory link');
@@ -35,9 +35,10 @@ async function verify(files,request) {
   assert.equal(rules.shift(),'/*');
   for (const {file,sha256} of files) {
     if (file === '_headers') continue;
-    const url = origin + '/' + (file === 'index.html' ? '' : file);
+    const missing = file === '404.html';
+    const url = origin + '/' + (missing ? 'release-check-missing-page' : file === 'index.html' ? '' : file);
     const response = await request(url,{redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)});
-    assert.equal(response.status,200,'Unexpected response for '+file);
+    assert.equal(response.status,missing ? 404 : 200,'Unexpected response for '+file);
     const mime = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
     assert.ok(types[path.extname(file)].includes(mime),'Check content type for '+file);
     for (const rule of rules) {

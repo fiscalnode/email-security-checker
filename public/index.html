@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://cloudflare-dns.com; base-uri 'none'; form-action 'none'">
-<title>Free email domain checker | FiscalNode</title>
+<title>Free Email Security Checker – SPF, DKIM, DMARC &amp; MX | FiscalNode</title>
+<meta name="description" content="Check your domain’s SPF, DKIM, DMARC and MX records for free. Get plain-English advice on email impersonation and a printable report. No sign-up required.">
+<link rel="canonical" href="https://emailcheck.fiscalnode.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FiscalNode">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://emailcheck.fiscalnode.co.uk/">
+<meta property="og:title" content="Free Email Security Checker | FiscalNode">
+<meta property="og:description" content="Could someone send email in your business’s name? Check SPF, DKIM, DMARC and MX records and get a free report.">
+<meta property="og:image" content="https://emailcheck.fiscalnode.co.uk/fn.png">
+<meta property="og:image:alt" content="FiscalNode">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="fn.png">
 <link rel="stylesheet" href="site.css">
 <script defer src="dns.js"></script>
@@ -20,14 +31,20 @@
 <header><nav class="wrap" aria-label="Main">
 <a class="brand" href="https://fiscalnode.co.uk/"><i></i>Fiscal<span>Node</span></a>
 <a class="about" href="#how">How it works</a>
+<a class="about" href="#help">Get help with fixes</a>
 <a class="contact" href="https://fiscalnode.co.uk/contact">Contact FiscalNode ↗</a>
 </nav></header>
-<main>
+<main itemscope itemtype="https://schema.org/WebApplication">
+<meta itemprop="name" content="FiscalNode Email Security Checker">
+<meta itemprop="url" content="https://emailcheck.fiscalnode.co.uk/">
+<meta itemprop="applicationCategory" content="SecurityApplication">
+<meta itemprop="operatingSystem" content="Any">
+<meta itemprop="isAccessibleForFree" content="true">
 <section class="hero"><div class="wrap grid">
 <div>
 <strong>EMAIL SECURITY CHECKER</strong>
-<h1>Check your business<br><em>email domain.</em></h1>
-<p>Check where incoming mail goes and who can send email for your domain. Free, with no sign-up.</p>
+<h1>Free email security <br><em>check for your domain</em></h1>
+<p itemprop="description">Could someone send email in your business’s name? Check your domain and get a printable report with practical next steps. No sign-up required.</p>
 <form autocomplete="off">
 <label for="domain">Domain, website or email address</label>
 <div class="box"><input id="domain" required spellcheck="false" autocapitalize="none" placeholder="example.com" aria-describedby="privacy error"><button>Check domain &nbsp; →</button></div>
@@ -74,14 +91,50 @@
 <div id="records"></div>
 <button hidden id="retry">Retry lookup</button>
 </section>
-<section class="wrap lower" id="how">
-<div><h2>How it works</h2>
-<p>We read public Domain Name System (DNS) records. Mail exchange (MX) records direct incoming mail. The Sender Policy Framework (SPF) tells recipients which services may send mail using your domain as the return address.</p>
-<p>DomainKeys Identified Mail (DKIM) lets recipients check a digital signature. We look for public signing keys. We also check how your domain asks recipients to handle messages that fail authentication for the visible sender address. We never send email or access your inbox.</p></div>
-<div><h2>Want a hand?</h2>
-<p>FiscalNode can review your email setup, help fix issues or provide ongoing IT support. Your search stays separate from your enquiry.</p>
-<a href="https://fiscalnode.co.uk/contact">Ask FiscalNode for a quote ↗</a></div>
+<section class="wrap guide" id="how" aria-labelledby="guide-title">
+<strong>UNDERSTAND YOUR REPORT</strong>
+<h2 id="guide-title">What does an email security check tell you?</h2>
+<p>We read your public Domain Name System (DNS) records. These are instructions for other mail systems. We never send test messages or access your inbox.</p>
+<dl class="checks">
+<div><dt>MX <span>Incoming mail</span></dt><dd>Mail exchange records tell senders where to deliver email. If you’ve switched provider, check that the destinations still belong to the service you use.</dd></div>
+<div><dt>SPF <span>Approved senders</span></dt><dd>The Sender Policy Framework lists services allowed to use your domain as a return address. Remember to include services such as your invoicing software when reviewing who sends email.</dd></div>
+<div><dt>DKIM <span>Digital signatures</span></dt><dd>DomainKeys Identified Mail lets recipients check a message’s signature against a public key. Finding a key alone can’t tell us whether your emails are signed.</dd></div>
+<div><dt>DMARC <span>Impersonation policy</span></dt><dd>Domain-based Message Authentication, Reporting and Conformance tells recipients how to handle messages that fail checks against the sender address people see.</dd></div>
+</dl>
+</section>
+<section id="help" class="help" aria-labelledby="help-title">
+<div class="wrap">
+<strong>OPTIONAL HELP FROM FISCALNODE</strong>
+<h2 id="help-title">Want help fixing your email settings?</h2>
+<p>The check and report are free. If you’d like a quote, choose the kind of support you need.</p>
+<div class="options">
+<!--email_off-->
+<div><h3>One-off email security review</h3>
+<p>We can identify which services send mail for your business, review your records and plan fixes around your existing email setup.</p>
+<a class="quote" href="mailto:hello@fiscalnode.co.uk?subject=Email%20security%20review%20quote&amp;body=Hello%20FiscalNode%2C%0D%0A%0D%0AI%20used%20the%20Email%20Security%20Checker.%20Could%20you%20quote%20for%20a%20review%20and%20any%20recommended%20fixes%3F">Email for a review quote</a></div>
+<div><h3>Ongoing IT support</h3>
+<p>Talk to us about managing business email, Microsoft 365 and day-to-day support for your team.</p>
+<a class="quote" href="mailto:hello@fiscalnode.co.uk?subject=Ongoing%20IT%20support&amp;body=Hello%20FiscalNode%2C%0D%0A%0D%0AI%20found%20you%20through%20the%20Email%20Security%20Checker.%20Could%20we%20discuss%20ongoing%20IT%20support%20for%20our%20business%3F">Email about IT support</a></div>
+<!--/email_off-->
+</div>
+<p class="notice">These links open an editable email. Your domain and report aren’t included. Please leave out passwords and sign-in codes. No email app? <a href="https://fiscalnode.co.uk/contact">Contact FiscalNode online ↗</a></p>
+</div>
+</section>
+<section class="wrap questions" aria-labelledby="questions-title">
+<h2 id="questions-title">Common email security questions</h2>
+<details><summary>Can someone send fake emails from my domain?</summary>
+<p>Someone can put your address in the From field without accessing your inbox. A DMARC policy can ask recipients to quarantine or reject messages that fail authentication. It can’t prevent someone using a similar-looking domain or a compromised account.</p></details>
+<details><summary>Why does my DKIM check say unknown?</summary>
+<p>Your email provider chooses a key name called a selector. There’s no public list of these names. Ask your provider for the active selector and enter it under the checker’s optional signing key field. An unknown result doesn’t mean signing is switched off.</p></details>
+<details><summary>What should I do if DMARC is set to monitoring only?</summary>
+<p>With <code>p=none</code>, your policy doesn’t ask recipients to block mail. Identify every legitimate sender, including website forms and billing systems. Review authentication reports before tightening the policy in stages so genuine messages can still arrive.</p></details>
+<details><summary>Can I check a Microsoft 365 or Google Workspace domain?</summary>
+<p>Yes. Enter your business domain, such as <b>example.com</b>. The checker looks at public records without signing in to your account. Your provider can confirm which settings are active.</p></details>
+<details><summary>Can I share my report with my IT provider?</summary>
+<p>Use Copy report or Print or save as PDF after the check. Technical details are optional and may include reporting addresses. Review them before sharing. FiscalNode doesn’t receive a copy.</p></details>
+<a class="back" href="#domain">Check your email domain ↑</a>
 </section>
 </main>
+<footer><div class="wrap">FiscalNode Ltd · Wales, UK <a href="https://fiscalnode.co.uk/privacy">Privacy notice</a> <a href="https://fiscalnode.co.uk/">FiscalNode ↗</a></div></footer>
 <div id="print-report-body"></div>
 </body></html>

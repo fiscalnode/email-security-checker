@@ -121,6 +121,12 @@ async function run() {
     for (const width of [320,375,768,1024,1440]) {
       await page.setViewportSize({width,height:760});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      if (width<=768) {
+        for (const selector of ['.checks','.options']) {
+          const cards = await page.locator(selector+' > div').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect()));
+          assert.ok(cards[1].top >= cards[0].bottom,selector+' should stack on small screens');
+        }
+      }
       if (width===320) await audit('Mobile expanded');
     }
     await page.locator('#domain').evaluate(el=>{
@@ -141,7 +147,15 @@ async function run() {
     assert.ok(requests.length>0 && requests.every(n=>/(^|\.)example\.(com|org)$/.test(n)));
     assert.equal(page.url(),origin+'/');
     assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]),[0,0,'']);
-    assert.equal(await page.getAttribute('#assessment a','href'),'https://fiscalnode.co.uk/contact');
+    assert.equal(await page.getAttribute('#assessment a','href'),'#help');
+    assert.equal(await page.getAttribute('#help .notice a','href'),'https://fiscalnode.co.uk/contact');
+    assert.equal(await page.locator('#help a[href^="mailto:"]').count(),2);
+    const routes = await page.locator('#help a').evaluateAll(links=>links.map(link=>link.href));
+    assert.doesNotMatch(decodeURIComponent(routes.join(' ')),/first\.last|example\.(com|org)|reports@/);
+    await page.click('#assessment a');
+    assert.equal(page.url(),origin+'/#help');
+    await page.locator('.questions summary').first().press('Enter');
+    await audit('Help and FAQ');
     assert.deepEqual(errors,[]);
     assert.deepEqual(issues,[]);
     console.log('Stage 6 browser checks passed');

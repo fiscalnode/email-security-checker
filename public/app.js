@@ -114,9 +114,9 @@ function showAssessment(report) {
   if (report.delivery) line(panel,'p','Separate delivery issue — ' + report.delivery);
   line(panel,'small',reports.limit);
   if (report.state === 'problem' || report.state === 'improve' || report.delivery) {
-    const contact = line(panel,'a','Ask FiscalNode about a review or a fix ↗');
-    contact.href = 'https://fiscalnode.co.uk/contact';
-    line(panel,'small','Your domain and results aren’t shared with this link.');
+    const contact = line(panel,'a','Get help with these settings ↓');
+    contact.href = '#help';
+    line(panel,'small','Choose a one-off review or ongoing IT support. Your results stay private.');
   }
 }
 

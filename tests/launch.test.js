@@ -12,8 +12,10 @@ test('production heading has no preview label', () => {
 });
 test('Pages publishes only referenced site assets and response rules', () => {
   const assets = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(assets.filter(file=>file==='https://emailcheck.fiscalnode.co.uk/').length,1);
+  assets.splice(assets.indexOf('https://emailcheck.fiscalnode.co.uk/'),1);
   assert.ok(assets.every(file => /^[a-z0-9.-]+$/.test(file)));
-  assert.deepEqual(fs.readdirSync(site).sort(),['_headers','index.html',...assets].sort());
+  assert.deepEqual(fs.readdirSync(site).sort(),['_headers','index.html','404.html','sitemap.xml','robots.txt',...assets].sort());
   assert.doesNotMatch(html,/<script(?! defer src=)|\son\w+=/i);
 });
 test('Pages policy mirrors the offline restrictions and prevents embedding', () => {
@@ -32,5 +34,23 @@ test('Pages policy mirrors the offline restrictions and prevents embedding', () 
 test('no raw markup insertion, persistent browser storage or tracking APIs in site scripts', () => {
   for (const file of fs.readdirSync(site).filter(file=>file.endsWith('.js'))) {
     assert.doesNotMatch(read(file),/\b(innerHTML|outerHTML|insertAdjacentHTML|localStorage|sessionStorage|indexedDB|sendBeacon|document\.cookie|document\.write)\b/,file);
+  }
+});
+test('search and sharing describe only the public homepage', () => {
+  const home = 'https://emailcheck.fiscalnode.co.uk/';
+  assert.ok(html.includes('<link rel="canonical" href="'+home+'">'));
+  assert.ok(html.includes('<meta property="og:url" content="'+home+'">'));
+  assert.match(html, /<meta name="description" content="[^"]*SPF[^"]*DKIM[^"]*DMARC[^"]*MX/);
+  assert.ok(read('robots.txt').includes('Sitemap: '+home+'sitemap.xml'));
+  assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),[home]);
+  assert.match(read('404.html'), /name="robots" content="noindex"/);
+});
+test('support drafts have separate topics and only one recipient', () => {
+  const drafts = [...html.matchAll(/href="(mailto:[^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
+  assert.deepEqual(drafts.map(d=>d.searchParams.get('subject')),['Email security review quote','Ongoing IT support']);
+  for (const draft of drafts) {
+    assert.equal(draft.pathname,'hello@fiscalnode.co.uk');
+    assert.deepEqual([...draft.searchParams.keys()],['subject','body']);
+    assert.match(draft.searchParams.get('body'),/Email Security Checker/);
   }
 });

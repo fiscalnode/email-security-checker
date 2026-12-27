@@ -14,11 +14,12 @@ function fixture(change,visited=[]) {
     assert.equal(new URL(url).origin,origin);
     assert.equal(options.redirect,'error');
     assert.equal(options.credentials,'omit');
-    const file = new URL(url).pathname.slice(1) || 'index.html';
+    const pathname = new URL(url).pathname.slice(1);
+    const file = pathname === 'release-check-missing-page' ? '404.html' : pathname || 'index.html';
     visited.push(file);
-    const mime = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png'};
+    const mime = {'.txt':'text/plain','.xml':'application/xml','.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png'};
     const response = new Response(fs.readFileSync(path.join(site,file)),
-      {headers:{...headers,'Content-Type':mime[path.extname(file)]}});
+      {status:file==='404.html'?404:200,headers:{...headers,'Content-Type':mime[path.extname(file)]}});
     return change ? change(response) : response;
   };
 }
@@ -28,8 +29,8 @@ test('Pages verification reads only the published assets from the correct origin
   assert.deepEqual(visited,files.filter(f=>f.file!=='_headers').map(f=>f.file));
 });
 test('Pages verification flags changed assets, absent policy, wrong types and errors',async ()=>{
-  await assert.rejects(verify(files,fixture(r=>new Response('changed',{headers:r.headers}))),/changed content/);
+  await assert.rejects(verify(files,fixture(r=>new Response('changed',{status:r.status,headers:r.headers}))),/changed content/);
   await assert.rejects(verify(files,fixture(r=>{r.headers.delete('Content-Security-Policy');return r;})),/Content-Security-Policy/);
   await assert.rejects(verify(files,fixture(r=>{r.headers.set('Content-Type','text/plain');return r;})),/content type/);
-  await assert.rejects(verify(files,fixture(()=>new Response(null,{status:404}))),/Unexpected response/);
+  await assert.rejects(verify(files,fixture(()=>new Response(null,{status:503}))),/Unexpected response/);
 });
