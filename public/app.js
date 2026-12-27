@@ -35,6 +35,10 @@ function show(title, checkResult, answer) {
   }
 }
 
+function showPolicy(policy) {
+  show('Domain-based Message Authentication, Reporting and Conformance (DMARC)', policy);
+}
+
 async function check(domain, selector) {
   current = [domain, selector];
   results.hidden = false;
@@ -48,20 +52,31 @@ async function check(domain, selector) {
   try {
     const answers = await Promise.all(['MX','TXT'].map(type => lookup(domain, type)));
     if (answers.every(answer => answer.state === 'missing')) {
-      status.textContent = 'This domain doesn’t exist. Check the spelling and try again.';
-    } else if (answers.some(answer => answer.state === 'missing')) {
+      status.textContent = 'This domain doesn’t exist. Check the spelling. A parent policy may still cover mail claiming to come from it.';
+      const policy = await policyCheck.dmarc(domain, lookup, false);
+      showPolicy(policy);
+      retry.hidden = !policy.retry;
+    } else if (answers.some(answer => answer.state === 'missing') || answers.every(answer => answer.state === 'unknown')) {
       status.textContent = "We couldn't check this. The lookups didn’t confirm whether this domain exists.";
       retry.hidden = false;
     } else {
-      const [incoming, outgoing, signed] = await Promise.all([
+      const [incoming, outgoing, signed, policy] = await Promise.all([
         mailChecks.mx(domain, answers[0], lookup), mailChecks.spf(domain, answers[1], lookup),
-        signing.dkim(domain, lookup, selector)
+        signing.dkim(domain, lookup, selector),
+        policyCheck.dmarc(domain, lookup)
       ]);
-      status.textContent = 'Can someone impersonate your business? These checks alone can’t tell us. They don’t cover lookalike domains or compromised accounts.';
+      const summary = policy.effective === 'reject' || policy.effective === 'quarantine'
+        ? 'Your policy asks recipients to act on messages that fail authentication.'
+        : policy.effective === 'none' ? 'Your policy asks for monitoring only.'
+        : policy.absent ? 'We found no policy asking recipients to act when messages fail authentication.'
+        : 'We couldn’t confirm which policy applies to your visible sender address.';
+      status.textContent = 'Can someone impersonate your business? ' + summary +
+        ' These checks don’t cover lookalike domains or compromised accounts.';
+      showPolicy(policy);
       show('Mail exchange (MX)', incoming, answers[0]);
       show('Sender Policy Framework (SPF)', outgoing, answers[1]);
       show('DomainKeys Identified Mail (DKIM)', signed);
-      retry.hidden = !(incoming.retry || outgoing.retry || signed.retry);
+      retry.hidden = !(incoming.retry || outgoing.retry || signed.retry || policy.retry);
     }
     const time = Math.min(...answers.map(answer => answer.time));
     line(records, 'small', 'Checked ' + new Date(time).toLocaleString('en-GB') +

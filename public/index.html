@@ -11,6 +11,7 @@
 <script defer src="dns.js"></script>
 <script defer src="checks.js"></script>
 <script defer src="dkim.js"></script>
+<script defer src="dmarc.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -64,7 +65,7 @@
 <section class="wrap lower" id="how">
 <div><h2>How it works</h2>
 <p>We read public Domain Name System (DNS) records. Mail exchange (MX) records direct incoming mail. The Sender Policy Framework (SPF) tells recipients which services may send mail using your domain as the return address.</p>
-<p>DomainKeys Identified Mail (DKIM) lets recipients check a digital signature. We look for public signing keys. We never send email or access your inbox.</p></div>
+<p>DomainKeys Identified Mail (DKIM) lets recipients check a digital signature. We look for public signing keys. We also check how your domain asks recipients to handle messages that fail authentication for the visible sender address. We never send email or access your inbox.</p></div>
 <div><h2>Want a hand?</h2>
 <p>FiscalNode can review your email setup, help fix issues or provide ongoing IT support. Your search stays separate from your enquiry.</p>
 <a href="https://fiscalnode.co.uk/contact">Ask FiscalNode for a quote ↗</a></div>

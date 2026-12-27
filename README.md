@@ -2,7 +2,7 @@
 
 Free browser-based lookup preview for emailcheck.fiscalnode.co.uk. Open [public/index.html](public/index.html) in a browser. No build, dependencies or account required.
 
-The preview assesses incoming mail routes and sender rules. It does not score domains, test delivery, send email or generate reports. DMARC is still pending.
+The preview assesses incoming mail routes and sender rules. It does not score domains, test delivery, send email or generate reports. The headline summarises the published policy without calculating an overall score.
 
 ## What the results mean
 
@@ -13,11 +13,13 @@ The preview assesses incoming mail routes and sender rules. It does not score do
 
 - [DomainKeys Identified Mail](https://www.rfc-editor.org/rfc/rfc6376#section-3.6) checks selector1, selector2, google and default, or a single supplied selector. Public key inspection uses Web Crypto for RSA and Ed25519. Unsupported formats and missing selectors stay unknown. [RSA sizing](https://www.rfc-editor.org/rfc/rfc8301#section-3) is assessed per published key. An old revoked key may no longer be used.
 
+- [Domain-based Message Authentication, Reporting and Conformance](https://www.rfc-editor.org/rfc/rfc9989#section-4.10) uses the DNS tree walk, with up to eight queries for the exact domain and its ancestors. The check distinguishes existing and nonexistent names, honours public suffix boundaries and shows the effective action after test mode. Duplicate policies are flagged and ignored during discovery. Reporting destinations are never contacted. A reporting request does not establish that reports arrive.
+
 ## Development
 
 Run `node --test` with Node 24. The tests use fixed responses and make no network requests. For a manual check enter example.com, expand Technical details and retry a failed request after restoring connectivity.
 
-The browser sends the extracted domain and related names including DKIM selectors to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
+The browser sends the extracted domain and related names including DKIM selectors and DMARC parent domains to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
 
 ## Hosting plan
 
