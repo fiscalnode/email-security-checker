@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+input::placeholder{color:#55667c;opacity:1}
 body{margin:0;color:#102442;font:16px/1.55 system-ui,sans-serif}
 .wrap{width:min(1152px,90%);margin:auto}
 a,em,strong{color:#114fcb;font-style:normal}
@@ -21,11 +23,11 @@ p,small{color:#455b78}
 .hero p{max-width:545px;font-size:19px}
 form{margin-top:28px}
 label{font-size:14px;font-weight:650}
-.box{gap:8px;border:1px solid #aec4e2;border-radius:14px;background:white;padding:7px;margin:8px 0 12px;box-shadow:0 6px 22px #1341860d}
+.box{gap:8px;border:1px solid #647f9f;border-radius:14px;background:white;padding:7px;margin:8px 0 12px;box-shadow:0 6px 22px #1341860d}
 input{border:none;min-width:0;flex:1;padding:10px;font:inherit;font-size:18px}
 button{background:#114fcb;color:white;font:inherit;font-weight:600;padding:13px 21px;border:none;border-radius:9px;cursor:pointer}
 button:hover{background:#083da6}
-:focus-visible{outline:3px solid #2977df;outline-offset:2px}
+:focus-visible{outline:3px solid #1551ba;outline-offset:2px}
 small{display:block;max-width:570px}
 #error{color:#9a3019}
 svg{width:100%}
@@ -56,7 +58,7 @@ article details,#retry{margin-top:14px}
 @media(max-width:640px){article b{display:block}article p{margin:14px 0}}
 .custom{margin:12px 0;font-size:14px}
 .custom label,.custom input{display:block;margin:8px 0}
-.custom input{width:min(100%,340px);border:1px solid #aec4e2;border-radius:9px}
+.custom input{width:min(100%,340px);border:1px solid #647f9f;border-radius:9px}
 #status{font-size:18px;font-weight:600;color:#102442}
 #assessment{border:1px solid #d3dfed;border-left:5px solid #60748c;border-radius:12px;padding:clamp(16px,3vw,32px);background:#f6f9fe;margin-bottom:32px}
 #assessment[data-rating=good]{border-left-color:#087654}

@@ -41,6 +41,10 @@ For ambiguous input containing @, the checker treats the part before it as priva
 
 The browser sends the extracted domain and related names including DKIM selectors and DMARC parent domains to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
 
+## Launch checks
+
+See [the Stage 6 results and release checklist](qa/launch.md). Run `node qa/browser.cjs` and `node qa/browser.cjs chrome` for offline browser checks with the local test tools installed. The site itself has no dependency on the test tools.
+
 ## Hosting plan
 
 The owner controls deployment. For [Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) use only the contents of public/ including _headers. No build step is required. Keep automatic Git deployments off. Associate emailcheck.fiscalnode.co.uk through [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) before configuring any required DNS record. Verify the response headers and browser lookup on the hosted site before announcing it.

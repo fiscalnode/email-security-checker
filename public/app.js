@@ -81,8 +81,12 @@ function show(title, checkResult, answer) {
   reportChecks.push({title,...checkResult,raw});
   if (raw) {
     const section = line(card, 'details', '');
-    line(section, 'summary', 'Technical details');
-    line(section, 'pre', raw);
+    const summary = line(section, 'summary', 'Technical details');
+    summary.setAttribute('aria-label','Technical details for ' + title);
+    const content = line(section, 'pre', raw);
+    content.tabIndex = 0;
+    content.setAttribute('role','region');
+    content.setAttribute('aria-label',title + ' records');
   }
 }
 
@@ -122,7 +126,7 @@ function showPolicy(policy) {
 
 async function check(domain, selector) {
   clearReport();
-  let assessment;
+  let assessment, reportStatus;
   current = [domain, selector];
   results.hidden = false;
   retry.hidden = true;
@@ -150,8 +154,11 @@ async function check(domain, selector) {
         signing.dkim(domain, lookup, selector),
         policyCheck.dmarc(domain, lookup)
       ]);
-      status.textContent = 'Can someone easily pretend to be us?';
       assessment = assess({policy, outgoing, signed, incoming});
+      reportStatus = 'Can someone easily pretend to be us?';
+      status.textContent = reportStatus;
+      const announcement = line(status,'span',' Overall assessment — ' + assessment.state + '. ' + assessment.title);
+      announcement.className = 'screen-reader';
       showAssessment(assessment);
       line(records,'h3','Individual checks');
       showPolicy(policy);
@@ -162,7 +169,7 @@ async function check(domain, selector) {
     }
     const time = Math.min(...answers.map(answer => answer.time));
     if (reportChecks.length) {
-      snapshot = {domain,time,status:status.textContent,assessment,checks:reportChecks};
+      snapshot = {domain,time,status:reportStatus ?? status.textContent,assessment,checks:reportChecks};
       refreshReport();
     }
     line(records, 'small', 'Checked ' + new Date(time).toLocaleString('en-GB') +
