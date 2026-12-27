@@ -54,3 +54,6 @@ article p{margin:8px 0}
 article b{display:inline-block;min-width:142px;color:#102442}
 article details,#retry{margin-top:14px}
 @media(max-width:640px){article b{display:block}article p{margin:14px 0}}
+.custom{margin:12px 0;font-size:14px}
+.custom label,.custom input{display:block;margin:8px 0}
+.custom input{width:min(100%,340px);border:1px solid #aec4e2;border-radius:9px}

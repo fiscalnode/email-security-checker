@@ -35,8 +35,8 @@ function show(title, checkResult, answer) {
   }
 }
 
-async function check(domain) {
-  current = domain;
+async function check(domain, selector) {
+  current = [domain, selector];
   results.hidden = false;
   retry.hidden = true;
   button.disabled = true;
@@ -53,13 +53,15 @@ async function check(domain) {
       status.textContent = "We couldn't check this. The lookups didn’t confirm whether this domain exists.";
       retry.hidden = false;
     } else {
-      const [incoming, outgoing] = await Promise.all([
-        mailChecks.mx(domain, answers[0], lookup), mailChecks.spf(domain, answers[1], lookup)
+      const [incoming, outgoing, signed] = await Promise.all([
+        mailChecks.mx(domain, answers[0], lookup), mailChecks.spf(domain, answers[1], lookup),
+        signing.dkim(domain, lookup, selector)
       ]);
-      status.textContent = 'Can someone impersonate your business? These two checks alone can’t tell us. They don’t cover lookalike domains or compromised accounts.';
+      status.textContent = 'Can someone impersonate your business? These checks alone can’t tell us. They don’t cover lookalike domains or compromised accounts.';
       show('Mail exchange (MX)', incoming, answers[0]);
       show('Sender Policy Framework (SPF)', outgoing, answers[1]);
-      retry.hidden = !(incoming.retry || outgoing.retry);
+      show('DomainKeys Identified Mail (DKIM)', signed);
+      retry.hidden = !(incoming.retry || outgoing.retry || signed.retry);
     }
     const time = Math.min(...answers.map(answer => answer.time));
     line(records, 'small', 'Checked ' + new Date(time).toLocaleString('en-GB') +
@@ -79,14 +81,18 @@ form.addEventListener('submit', event => {
   try {
     const domain = domainOf(value);
     input.value = domain;
-    check(domain);
+    const selector = signing.selectorOf(select('selector').value,domain);
+    check(domain,selector);
   } catch (error) {
     results.hidden = true;
     select('error').textContent = error.message;
-    input.focus();
+    if (input.value) {
+      select('selector').closest('details').open = true;
+      select('selector').focus();
+    } else input.focus();
   }
 });
-retry.onclick = () => { lookup = resolver(); check(current); };
+retry.onclick = () => { lookup = resolver(); check(...current); };
 
 input.addEventListener('paste', event => {
   const text = event.clipboardData?.getData('text');

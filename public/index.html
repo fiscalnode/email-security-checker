@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="site.css">
 <script defer src="dns.js"></script>
 <script defer src="checks.js"></script>
+<script defer src="dkim.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -27,8 +28,13 @@
 <form autocomplete="off">
 <label for="domain">Domain, website or email address</label>
 <div class="box"><input id="domain" required spellcheck="false" autocapitalize="none" placeholder="example.com" aria-describedby="privacy error"><button>Check domain &nbsp; →</button></div>
+<details class="custom"><summary>Know your signing key name? (optional)</summary>
+<label for="selector">Key name (DKIM selector)</label>
+<input id="selector" spellcheck="false" autocapitalize="none" placeholder="selector1" aria-describedby="error">
+<small>Leave blank to check common names, or enter one from your email provider to check it on its own.</small>
+</details>
 <div id="error" role="alert"></div>
-<small id="privacy">Your browser sends the domain and related record names to <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare’s DNS service</a> to look up public records. FiscalNode doesn’t receive or save your search.</small>
+<small id="privacy">Your browser sends the domain, selector and related record names to <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare’s DNS service</a> to look up public records. FiscalNode doesn’t receive or save your search.</small>
 </form>
 <noscript>Enable JavaScript to look up a domain.</noscript>
 </div>
@@ -58,7 +64,7 @@
 <section class="wrap lower" id="how">
 <div><h2>How it works</h2>
 <p>We read public Domain Name System (DNS) records. Mail exchange (MX) records direct incoming mail. The Sender Policy Framework (SPF) tells recipients which services may send mail using your domain as the return address.</p>
-<p>This preview doesn’t yet assess whether someone could impersonate your business. It never sends email or accesses your inbox.</p></div>
+<p>DomainKeys Identified Mail (DKIM) lets recipients check a digital signature. We look for public signing keys. We never send email or access your inbox.</p></div>
 <div><h2>Want a hand?</h2>
 <p>FiscalNode can review your email setup, help fix issues or provide ongoing IT support. Your search stays separate from your enquiry.</p>
 <a href="https://fiscalnode.co.uk/contact">Ask FiscalNode for a quote ↗</a></div>

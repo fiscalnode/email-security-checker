@@ -59,6 +59,7 @@ function parseResponse(body, name, type) {
   if (!Array.isArray(answers) || answers.length > 256) throw Error();
   const records = [];
   const seen = new Set();
+  const aliases = [];
   let owner = name;
   for (const row of answers) {
     if (normal(row.name) !== owner || typeof row.data !== 'string' || !row.data ||
@@ -67,6 +68,7 @@ function parseResponse(body, name, type) {
       seen.add(owner);
       owner = normal(row.data);
       if (seen.has(owner) || !/^[\w.-]+$/.test(owner)) throw Error();
+      aliases.push(owner);
       continue;
     }
     if (row.type !== codes[type] || body.Status === 3) throw Error();
@@ -75,8 +77,8 @@ function parseResponse(body, name, type) {
     if (type === 'AAAA' && !validIPv6(row.data)) throw Error();
     records.push({ raw: row.data, value: type === 'TXT' ? joinTxt(row.data) : row.data });
   }
-  if (body.Status === 3 && seen.size) throw Error();
-  return { state: body.Status === 3 ? 'missing' : records.length ? 'found' : 'empty', records };
+  if (body.Status === 3 && seen.size && !name.includes("._domainkey.")) throw Error();
+  return { state: body.Status === 3 ? 'missing' : records.length ? 'found' : 'empty', records, aliases };
 }
 
 function resolver(request = fetch, timeout = 6000) {
