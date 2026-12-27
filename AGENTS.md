@@ -143,3 +143,7 @@ Match the FiscalNode homepage. Offer a free public check and optional help with 
 Target Cloudflare Pages at emailcheck.fiscalnode.co.uk. Publish only public/ when the owner chooses to deploy. No automatic deployment.
 Stage 4 uses the ordered impersonation ratings in public/assessment.js, documented in README.md. Keep delivery advice separate and list unknown checks without penalty.
 Open public/index.html to preview. Run node --test with Node 24 before committing.
+
+## Local file boundaries
+
+Keep project files inside this repository. Use .local/ for machine-specific tooling, generated samples, screenshots, logs, caches and temporary work. Keep it out of Git and public/. Do not use other project folders, shared temp folders or cloud storage as work areas. Set process-local TEMP, TMP and tool cache paths under .local/ when running preview tools. Never change global settings for this.
