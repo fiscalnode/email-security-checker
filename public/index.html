@@ -13,6 +13,7 @@
 <script defer src="dkim.js"></script>
 <script defer src="dmarc.js"></script>
 <script defer src="assessment.js"></script>
+<script defer src="report.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -60,7 +61,17 @@
 </svg>
 </div></section>
 <section class="wrap" id="results" tabindex="-1" hidden>
-<h2 id="heading"></h2><p id="status" role="status"></p><div id="assessment" hidden></div><div id="records"></div>
+<h2 id="heading"></h2><p id="status" role="status"></p><div id="assessment" hidden></div><div id="report-tools" hidden>
+<div class="report-actions">
+<button id="copy-report" type="button">Copy report</button>
+<button id="print-report" type="button">Print or save as PDF</button>
+<label><input type="checkbox" id="include-technical" autocomplete="off"> Include technical details</label>
+</div>
+<small>Technical details may include reporting addresses and public keys. Review before sharing.</small>
+<div id="copy-status" role="status"></div>
+<textarea id="manual-copy" readonly hidden aria-label="Report text for manual copying"></textarea>
+</div>
+<div id="records"></div>
 <button hidden id="retry">Retry lookup</button>
 </section>
 <section class="wrap lower" id="how">
@@ -72,4 +83,5 @@
 <a href="https://fiscalnode.co.uk/contact">Ask FiscalNode for a quote ↗</a></div>
 </section>
 </main>
+<div id="print-report-body"></div>
 </body></html>

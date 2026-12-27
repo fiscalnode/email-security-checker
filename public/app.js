@@ -8,6 +8,55 @@ const retry = select('retry');
 const results = select('results');
 const records = select('records');
 let current;
+let reportChecks = [];
+let snapshot;
+let blocks;
+const technical = select('include-technical');
+const manual = select('manual-copy');
+const feedback = select('copy-status');
+
+function resetCopy() {
+  feedback.textContent = '';
+  manual.hidden = true;
+  manual.value = '';
+}
+
+function clearReport() {
+  snapshot = blocks = null;
+  reportChecks = [];
+  technical.checked = false;
+  select('report-tools').hidden = true;
+  select('print-report-body').replaceChildren();
+  resetCopy();
+}
+
+function refreshReport() {
+  resetCopy();
+  if (!snapshot) return;
+  blocks = reports.sections(snapshot,technical.checked);
+  reports.render(select('print-report-body'),blocks);
+  select('report-tools').hidden = false;
+}
+
+technical.addEventListener('change',refreshReport);
+select('print-report').onclick = () => { if (snapshot) window.print(); };
+select('copy-report').onclick = async () => {
+  if (!snapshot) return;
+  resetCopy();
+  const source = blocks;
+  const text = reports.text(source);
+  try {
+    await navigator.clipboard.writeText(text);
+    if (source === blocks) feedback.textContent = 'Report copied.';
+  } catch {
+    if (source !== blocks) return;
+    feedback.textContent = 'Automatic copying is unavailable. Use Copy on the selected text below.';
+    manual.value = text;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+  }
+};
 
 function line(parent, tag, text) {
   const node = document.createElement(tag);
@@ -17,21 +66,23 @@ function line(parent, tag, text) {
 }
 
 function show(title, checkResult, answer) {
-  const {state, found, why, next, details} = checkResult;
+  const {state, details} = checkResult;
   const card = line(records, 'article', '');
   const header = line(card, 'h3', title);
   const badge = line(header, 'span', state);
   badge.className = state.replace(' ', '-');
-  for (const [label, text] of [['What we found',found],['Why it matters',why],['Next step',next]]) {
+  for (const [label, key] of reports.fields) {
     const paragraph = line(card, 'p', '');
     line(paragraph,'b',label + '  ');
-    paragraph.append(text);
+    paragraph.append(checkResult[key]);
   }
-  const raw = details ?? answer.records.map(row => row.raw).join('\n');
+  const value = details ?? answer.records.map(row => row.raw).join('\n');
+  const raw = value.length > 8192 ? value.slice(0,8192) + '… [shortened]' : value;
+  reportChecks.push({title,...checkResult,raw});
   if (raw) {
     const section = line(card, 'details', '');
     line(section, 'summary', 'Technical details');
-    line(section, 'pre', raw.length > 8192 ? raw.slice(0,8192) + '… [shortened]' : raw);
+    line(section, 'pre', raw);
   }
 }
 
@@ -57,7 +108,7 @@ function showAssessment(report) {
       '. These checks didn’t count against you. See the details below for how to confirm them.');
   }
   if (report.delivery) line(panel,'p','Separate delivery issue — ' + report.delivery);
-  line(panel,'small','This assessment covers use of your exact domain. It can’t detect lookalike domains or compromised accounts.');
+  line(panel,'small',reports.limit);
   if (report.state === 'problem' || report.state === 'improve' || report.delivery) {
     const contact = line(panel,'a','Ask FiscalNode about a review or a fix ↗');
     contact.href = 'https://fiscalnode.co.uk/contact';
@@ -70,6 +121,8 @@ function showPolicy(policy) {
 }
 
 async function check(domain, selector) {
+  clearReport();
+  let assessment;
   current = [domain, selector];
   results.hidden = false;
   retry.hidden = true;
@@ -98,7 +151,8 @@ async function check(domain, selector) {
         policyCheck.dmarc(domain, lookup)
       ]);
       status.textContent = 'Can someone easily pretend to be us?';
-      showAssessment(assess({policy, outgoing, signed, incoming}));
+      assessment = assess({policy, outgoing, signed, incoming});
+      showAssessment(assessment);
       line(records,'h3','Individual checks');
       showPolicy(policy);
       show('Mail exchange (MX)', incoming, answers[0]);
@@ -107,6 +161,10 @@ async function check(domain, selector) {
       retry.hidden = !(incoming.retry || outgoing.retry || signed.retry || policy.retry);
     }
     const time = Math.min(...answers.map(answer => answer.time));
+    if (reportChecks.length) {
+      snapshot = {domain,time,status:status.textContent,assessment,checks:reportChecks};
+      refreshReport();
+    }
     line(records, 'small', 'Checked ' + new Date(time).toLocaleString('en-GB') +
       ' local time. DNS changes can take time to appear. Reload for a fresh lookup.');
   } catch {
@@ -127,6 +185,7 @@ form.addEventListener('submit', event => {
     const selector = signing.selectorOf(select('selector').value,domain);
     check(domain,selector);
   } catch (error) {
+    clearReport();
     results.hidden = true;
     select('error').textContent = error.message;
     if (input.value) {

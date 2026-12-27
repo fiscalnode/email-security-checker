@@ -27,6 +27,12 @@ Unknown and inapplicable checks incur no penalty. Delivery findings are separate
 
 - [Domain-based Message Authentication, Reporting and Conformance](https://www.rfc-editor.org/rfc/rfc9989#section-4.10) uses the DNS tree walk, with up to eight queries for the exact domain and its ancestors. The check distinguishes existing and nonexistent names, honours public suffix boundaries and shows the effective action after test mode. Duplicate policies are flagged and ignored during discovery. Reporting destinations are never contacted. A reporting request does not establish that reports arrive.
 
+## Reports
+
+Use **Copy report** for plain text or **Print or save as PDF** for the browser’s print dialog. If clipboard access is unavailable, the checker selects the text for manual copying. The report uses the displayed check time in UTC, with the oldest initial lookup as the reference when results are cached. It includes unresolved findings and separates the overall assessment from individual checks.
+
+**Include technical details** adds the same limited record text shown on screen. It starts unchecked for every lookup. Review raw records before sharing because they may contain reporting addresses. Reports are prepared in browser memory. Only share a copy with someone you choose.
+
 ## Development
 
 Run `node --test` with Node 24. The tests use fixed responses and make no network requests. For a manual check enter example.com, expand Technical details and retry a failed request after restoring connectivity.
