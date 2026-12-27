@@ -37,6 +37,8 @@ Use **Copy report** for plain text or **Print or save as PDF** for the browserâ€
 
 Run `node --test` with Node 24. The tests use fixed responses and make no network requests. For a manual check enter example.com, expand Technical details and retry a failed request after restoring connectivity.
 
+For ambiguous input containing @, the checker treats the part before it as private. Use an explicit https:// or http:// prefix for web addresses containing @ in the path or query.
+
 The browser sends the extracted domain and related names including DKIM selectors and DMARC parent domains to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/). Results stay in page memory until a reload. Failed lookups are not cached. The contact link carries no search information.
 
 ## Hosting plan

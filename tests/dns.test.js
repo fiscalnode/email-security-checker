@@ -15,6 +15,15 @@ test('extract only the intended domain', () => {
   assert.equal(domainOf('a@www.example.com'),'www.example.com');
   assert.equal(domainOf('bücher.example'),'xn--bcher-kva.example');
 });
+test('mailbox punctuation cannot turn a username into a DNS target', () => {
+  for (const ch of ['#','?','/','+']) {
+    assert.equal(domainOf('first.last'+ch+'tag@example.com'),name);
+    assert.equal(domainOf('first.last'+ch+'tag@www.example.com'),'www.example.com');
+    assert.throws(() => domainOf('first.last'+ch+'tag@example.com@other.example'));
+  }
+  assert.equal(domainOf('https://www.example.com/path?mail=first.last@other.example'),name);
+  assert.throws(() => domainOf('https://user@example.com'));
+});
 test('invalid inputs never reach the resolver', () => {
   for (const raw of ['127.0.0.1','127.1','https://[::1]','localhost','a..com','a-.org','@example.com','a@b@example.com','a.com,b.com','https://user@example.com','ftp://example.com'])
     assert.throws(() => domainOf(raw));

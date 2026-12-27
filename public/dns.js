@@ -4,7 +4,8 @@ function domainOf(input) {
   const raw = input.trim();
   const invalid = new Error('Enter one domain such as example.com, a web address or an email address.');
   if (!raw || /[\s\\]/.test(raw)) throw invalid;
-  const web = /^https?:\/\//i.test(raw) || /^[^@:/?#]+[/?#]/.test(raw);
+  // A mailbox name may contain /, ? or #. Never interpret it as a host.
+  const web = /^https?:\/\//i.test(raw) || (!raw.includes('@') && /^[^:/?#]+[/?#]/.test(raw));
   let host = raw;
   if (web) {
     const address = raw.replace(/^https?:\/\//i, '');
@@ -12,7 +13,7 @@ function domainOf(input) {
     host = address.split(/[/?#:]/)[0].replace(/^www\./i, '');
     try { new URL('https://' + address); } catch { throw invalid; }
   } else if (raw.includes('@')) {
-    if (!/^[^@,;:/?#]+@[^@]+$/.test(raw)) throw invalid;
+    if (!/^[^@,;:]+@[^@]+$/.test(raw)) throw invalid;
     host = raw.split('@')[1];
   }
   host = host.replace(/[。．｡]/g, '.').replace(/\.$/, '');
