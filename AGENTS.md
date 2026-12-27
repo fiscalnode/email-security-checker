@@ -141,4 +141,5 @@ Ask the owner before:
 
 Match the FiscalNode homepage. Offer a free public check and optional help with fixes and ongoing IT support through the main contact page. Never gate results.
 Target Cloudflare Pages at emailcheck.fiscalnode.co.uk. Publish only public/ when the owner chooses to deploy. No automatic deployment.
+Stage 4 uses the ordered impersonation ratings in public/assessment.js, documented in README.md. Keep delivery advice separate and list unknown checks without penalty.
 Open public/index.html to preview. Run node --test with Node 24 before committing.

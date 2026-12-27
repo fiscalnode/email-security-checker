@@ -92,6 +92,7 @@ const mailChecks = (() => {
     let count = 0;
     const problem = (finding, why) => result('problem', finding, why,
       'List every service that sends mail for you, then ask your provider to review the rule before changing it.');
+    const broadAccess = (finding, why) => ({...problem(finding, why), broadAccess:true});
     const uncertain = () => result('unknown', 'Part of this rule depends on the individual sender.',
       'We can’t evaluate it fully from a domain alone.', 'Ask your provider to check a genuine outgoing message.');
     const ending = sign => ({sign});
@@ -113,10 +114,10 @@ const mailChecks = (() => {
         'Receiving systems can’t use competing rules for the same domain.');
       const value = policies[0].value;
       if (value.includes('%') || /[^ -~]/.test(value)) return uncertain();
-      if (!path.length && /^v=spf1 +-all *$/i.test(value)) return result('good',
+      if (!path.length && /^v=spf1 +-all *$/i.test(value)) return {declaresNoSenders:true, ...result('good',
         'This domain declares that no service should send mail using it as the return address.',
         'Recipients can flag any sender using that return address.',
-        'Keep this rule if you send no mail. Check it before adding a sending service.');
+        'Keep this rule if you send no mail. Check it before adding a sending service.')};
       const terms = parsePolicy(value);
       if (!terms) return problem('A sender rule has invalid syntax at ' + name + '.',
         'Receiving systems may be unable to interpret it.');
@@ -124,7 +125,7 @@ const mailChecks = (() => {
         if (kind === 'all') return ending(sign);
         if (familyWide && sign === '+') {
           if (path.length) return uncertain();
-          return problem('The rule allows every address in an entire internet address family.',
+          return broadAccess('The rule allows every address in an entire internet address family.',
             'Unrelated senders using that type of address can pass this check.');
         }
         if (kind === 'ip4' || kind === 'ip6') continue;
@@ -153,7 +154,7 @@ const mailChecks = (() => {
     const outcome = await walk(domain,[],root);
     let assessment = outcome;
     if (!outcome.state) {
-      if (outcome.sign === '+') assessment = problem('The rule allows any remaining sender to pass.',
+      if (outcome.sign === '+') assessment = broadAccess('The rule allows any remaining sender to pass.',
         'Someone outside your business could pass this sender check.');
       else if (outcome.sign === '?') assessment = result('improve','The rule gives no verdict on unlisted senders.',
         'Receiving systems get no clear guidance for these messages.',

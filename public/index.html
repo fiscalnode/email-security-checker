@@ -12,6 +12,7 @@
 <script defer src="checks.js"></script>
 <script defer src="dkim.js"></script>
 <script defer src="dmarc.js"></script>
+<script defer src="assessment.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -59,7 +60,7 @@
 </svg>
 </div></section>
 <section class="wrap" id="results" tabindex="-1" hidden>
-<h2 id="heading"></h2><p id="status" role="status"></p><div id="records"></div>
+<h2 id="heading"></h2><p id="status" role="status"></p><div id="assessment" hidden></div><div id="records"></div>
 <button hidden id="retry">Retry lookup</button>
 </section>
 <section class="wrap lower" id="how">

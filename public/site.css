@@ -57,3 +57,18 @@ article details,#retry{margin-top:14px}
 .custom{margin:12px 0;font-size:14px}
 .custom label,.custom input{display:block;margin:8px 0}
 .custom input{width:min(100%,340px);border:1px solid #aec4e2;border-radius:9px}
+#status{font-size:18px;font-weight:600;color:#102442}
+#assessment{border:1px solid #d3dfed;border-left:5px solid #60748c;border-radius:12px;padding:clamp(16px,3vw,32px);background:#f6f9fe;margin-bottom:32px}
+#assessment[data-rating=good]{border-left-color:#087654}
+#assessment[data-rating=problem]{border-left-color:#ac3040}
+#assessment[data-rating=improve]{border-left-color:#ab6205}
+#assessment h3{margin:0;font-size:clamp(21px,3vw,29px);letter-spacing:-.03em;line-height:1.2}
+#assessment h4{margin:20px 0 6px}
+#assessment p,#assessment ol{max-width:82ch;margin:8px 0 14px}
+#assessment ol{padding-left:22px}
+#assessment li{margin-bottom:8px;color:#455b78}
+#assessment b,#assessment li::marker{color:#102442;font-weight:650}
+#assessment a{display:inline-block;margin:16px 0 4px}
+#assessment small{max-width:none}
+#assessment>span{display:inline-block;padding:4px 12px;border-radius:20px;font-size:14px;font-weight:650;margin-bottom:12px}
+#assessment>span.unknown{background:#e4ebf5}

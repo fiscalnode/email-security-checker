@@ -35,6 +35,36 @@ function show(title, checkResult, answer) {
   }
 }
 
+function showAssessment(report) {
+  const panel = select('assessment');
+  panel.hidden = false;
+  panel.dataset.rating = report.state;
+  const rating = line(panel,'span','Overall assessment · ' + report.state);
+  rating.className = report.state;
+  line(panel,'h3',report.title);
+  line(panel,'p',report.reason);
+  if (report.priorities.length) {
+    line(panel,'h4','What to do next');
+    const list = line(panel,'ol','');
+    for (const {title,next} of report.priorities) {
+      const item = line(list,'li','');
+      line(item,'b',title + '. ');
+      item.append(next);
+    }
+  }
+  if (report.pending.length) {
+    line(panel,'p','Still to confirm — ' + report.pending.join(', ') +
+      '. These checks didn’t count against you. See the details below for how to confirm them.');
+  }
+  if (report.delivery) line(panel,'p','Separate delivery issue — ' + report.delivery);
+  line(panel,'small','This assessment covers use of your exact domain. It can’t detect lookalike domains or compromised accounts.');
+  if (report.state === 'problem' || report.state === 'improve' || report.delivery) {
+    const contact = line(panel,'a','Ask FiscalNode about a review or a fix ↗');
+    contact.href = 'https://fiscalnode.co.uk/contact';
+    line(panel,'small','Your domain and results aren’t shared with this link.');
+  }
+}
+
 function showPolicy(policy) {
   show('Domain-based Message Authentication, Reporting and Conformance (DMARC)', policy);
 }
@@ -48,6 +78,8 @@ async function check(domain, selector) {
   const status = select('status');
   status.textContent = 'Looking up public records…';
   records.replaceChildren();
+  select('assessment').replaceChildren();
+  select('assessment').hidden = true;
   results.focus();
   try {
     const answers = await Promise.all(['MX','TXT'].map(type => lookup(domain, type)));
@@ -65,13 +97,9 @@ async function check(domain, selector) {
         signing.dkim(domain, lookup, selector),
         policyCheck.dmarc(domain, lookup)
       ]);
-      const summary = policy.effective === 'reject' || policy.effective === 'quarantine'
-        ? 'Your policy asks recipients to act on messages that fail authentication.'
-        : policy.effective === 'none' ? 'Your policy asks for monitoring only.'
-        : policy.absent ? 'We found no policy asking recipients to act when messages fail authentication.'
-        : 'We couldn’t confirm which policy applies to your visible sender address.';
-      status.textContent = 'Can someone impersonate your business? ' + summary +
-        ' These checks don’t cover lookalike domains or compromised accounts.';
+      status.textContent = 'Can someone easily pretend to be us?';
+      showAssessment(assess({policy, outgoing, signed, incoming}));
+      line(records,'h3','Individual checks');
       showPolicy(policy);
       show('Mail exchange (MX)', incoming, answers[0]);
       show('Sender Policy Framework (SPF)', outgoing, answers[1]);

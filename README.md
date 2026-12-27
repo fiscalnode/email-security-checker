@@ -2,7 +2,19 @@
 
 Free browser-based lookup preview for emailcheck.fiscalnode.co.uk. Open [public/index.html](public/index.html) in a browser. No build, dependencies or account required.
 
-The preview assesses incoming mail routes and sender rules. It does not score domains, test delivery, send email or generate reports. The headline summarises the published policy without calculating an overall score.
+The preview assesses incoming mail routes and sender rules. It gives an overall impersonation assessment. It does not test delivery, send email or generate reports.
+
+## Overall rating
+
+[The scoring module](public/assessment.js) uses ordered categories. They describe published settings, not a measured probability. The first matching rule wins.
+
+1. **Problem** when a broad sender rule can let outsiders pass or the visible sender policy is broken. An aligned SPF pass can satisfy [DMARC](https://www.rfc-editor.org/rfc/rfc9989#section-4.4) despite an enforcement request.
+2. **Improve** when the policy is absent or effectively monitoring only.
+3. **Unknown** when the policy could not be established. This is an incomplete assessment.
+4. **Improve** when enforcement is active but sender or signing records need review. A revoked key may be retired.
+5. **Good** when the policy requests quarantine or rejection with no confirmed sender or signing findings. Actual delivery and signing are unverified.
+
+Unknown and inapplicable checks incur no penalty. Delivery findings are separate. A nonexistent domain or inconclusive domain lookup gets no rating.
 
 ## What the results mean
 
