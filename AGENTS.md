@@ -3,7 +3,17 @@ Instructions for AI coding agents working on FiscalNode: Email Security Checker.
 2. Plain English first. A business owner should understand the result without knowing what DNS is. Technical detail is available but tucked away.
 3. No sign-up wall. The full result is free and shown without asking for an email address.
 4. Close to zero running cost.
-If a task depends on one of these, stop and ask the owner. Once answered, move the decision into the relevant section and delete it from this table.
+
+## Standing permission
+
+Proceed without asking again for free, reversible work within the owner's requested scope. This includes testing, documentation, GitHub commits and pushes, and tested releases to the existing Cloudflare Pages project when publishing is part of the task. A single request covers all routine steps needed to finish and verify it.
+
+Ask only for unapproved costs (including potential usage charges), destructive or irreversible actions, sensitive security or privacy changes, or confirmation required by a higher-priority rule. Explain the specific reason and reuse existing approval whenever allowed. Continue any independent work while waiting.
+
+Respect the project scope, privacy rules and any active development freeze. Development is paused until the owner resumes it.
+
+## Scope
+
 First version
 - Check MX, SPF, DKIM and DMARC for one domain at a time
 - An overall result, with a plain explanation and next step for each check
@@ -93,12 +103,12 @@ Rules:
 - Write every commit as if it is already public. Never commit secrets or customer details.
 - Never force-push, rewrite shared history or delete a branch without approval.
 - Before the repository goes public, scan its full history for secrets and get the owner's approval.
-Build a package only when the owner asks for one.
+Build a package when requested or needed for an in-scope deployment.
 - Name it emailchecker_upgrade.zip, and overwrite that file on each rebuild.
 - Make it cumulative: it must bring any earlier version fully up to date.
 - Make it flat: files sit at the root of the zip, with no wrapper folder.
 - Exclude secrets, .git, local configuration and test data.
-- Pushing to GitHub does not deploy. The owner deploys.
+- Pushing to GitHub does not deploy. Use manual Cloudflare Pages uploads for releases.
 Fill these in when the project is first set up, and keep them correct.
 Use saved DNS responses for automated tests, so they do not depend on live domains. Use reserved names such as example.com in examples. Never use a real business as an example of poor security.
 
@@ -122,12 +132,9 @@ Always cover:
 6. Update the documentation, including this file if a rule or decision changed.
 7. Commit and push, following section 8.
 8. Report what changed, what was tested and what was not.
-Ask the owner before:
-- Collecting or storing any data, or adding analytics
-- Changing how the overall result is scored
-- Adding a server, paid service or significant dependency
-- Making the repository public, or adding a licence
-- Deploying
+
+## Completion checklist
+
 - [ ] It works, and the tests pass
 - [ ] Unknown and failed lookups are never shown as problems
 - [ ] A non-technical reader can follow the result and next step
@@ -140,7 +147,7 @@ Ask the owner before:
 ## Agreed project setup
 
 Match the FiscalNode homepage. Offer a free public check and optional help with fixes and ongoing IT support through the main contact page. Never gate results.
-Target Cloudflare Pages at emailcheck.fiscalnode.co.uk. Publish only public/ when the owner chooses to deploy. No automatic deployment.
+Target Cloudflare Pages at emailcheck.fiscalnode.co.uk. Publish only public/ after testing. Keep automatic deployment disabled.
 Stage 4 uses the ordered impersonation ratings in public/assessment.js, documented in README.md. Keep delivery advice separate and list unknown checks without penalty.
 Open public/index.html to preview. Run node --test with Node 24 before committing.
 
