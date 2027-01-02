@@ -18,7 +18,7 @@ const expected = new Set(fs.readdirSync(site).filter(file => file !== '_headers'
 
 async function run() {
   const channel = process.argv[2] || 'msedge';
-  const browser = await chromium.launch({channel});
+  const browser = await chromium.launch(channel === 'chromium' ? {executablePath: process.env.CHROMIUM_EXECUTABLE || '/usr/bin/chromium',args:['--no-sandbox']} : {channel});
   try {
     console.log(channel,browser.version());
     const page = await browser.newPage({viewport:{width:1280,height:900}});
@@ -66,6 +66,9 @@ async function run() {
       issues.push(...result.violations);
     }
     await page.goto(origin);
+    await page.evaluate(()=>document.fonts.ready);
+    assert.deepEqual(await page.evaluate(()=>Array.from(document.fonts).map(font=>[font.family,font.weight,font.status]).sort()),
+      [['Poppins','500','loaded'],['Poppins','700','loaded']]);
     await audit('Start');
     await page.locator('.custom summary').press('Enter');
     await page.fill('#selector','invalid@selector');
@@ -76,22 +79,25 @@ async function run() {
     assert.equal(requests.length,0);
     await page.goto(origin+'/index.html');
     await page.goto(origin+'/');
-    // axe cannot infer contrast across gradients. Test the darkest stop.
+    // Explicitly test both the white checker card and dark copy contrast.
     const ratios = await page.evaluate(() => {
       function luminance(rgb) {
         const channels = rgb.map(n => n/255).map(n => n<=0.04045 ? n/12.92 : ((n+0.055)/1.055)**2.4);
         return channels[0]*0.2126 + channels[1]*0.7152 + channels[2]*0.0722;
       }
-      const style = getComputedStyle(document.querySelector('.hero'));
-      const darkest = Math.min(...[...style.backgroundImage.matchAll(/rgb\(([^)]+)\)/g)]
-        .map(match => luminance(match[1].split(',').map(Number))));
-      const contrast = color => (darkest+0.05)/(luminance(color.match(/\d+/g).map(Number))+0.05);
-      const text = [...document.querySelectorAll('.hero strong,.hero h1,.hero em,.grid p,form label,form summary,form small,form a,#error')];
-      return {text:Math.min(...text.map(el => contrast(getComputedStyle(el).color))),
-        input:contrast(getComputedStyle(document.querySelector('.box')).borderTopColor)};
+      const lum = style => luminance(style.match(/\d+/g).slice(0,3).map(Number));
+      const contrast = (a,b) => (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+      const color = el => lum(getComputedStyle(el).color);
+      const heroBg = lum(getComputedStyle(document.querySelector('.hero')).backgroundColor);
+      const cardBg = lum(getComputedStyle(document.querySelector('.checker-card')).backgroundColor);
+      const headline = [...document.querySelectorAll('.hero-copy strong,.hero-copy h1,.hero-copy em,.hero-copy p,.hero-byline')];
+      const card = [...document.querySelectorAll('.checker-card h2,form label,form summary,form small,form a,#error')];
+      const border=lum(getComputedStyle(document.querySelector('.box')).borderTopColor);
+      return {hero:Math.min(...headline.map(el => contrast(heroBg,color(el)))),
+        card:Math.min(...card.map(el => contrast(cardBg,color(el)))),input:contrast(cardBg,border)};
     });
     console.log('Minimum hero contrast',ratios);
-    assert.ok(Number.isFinite(ratios.text) && ratios.text>=4.5 && ratios.input>=3);
+    assert.ok(ratios.hero>=4.5 && ratios.card>=4.5 && ratios.input>=3);
     for (let i=0;i<5 && !(await page.locator('#domain:focus').count());i++) await page.keyboard.press('Tab');
     assert.ok(await page.locator('#domain:focus-visible').count());
     await page.keyboard.type('invalid');
@@ -127,6 +133,10 @@ async function run() {
           assert.ok(cards[1].top >= cards[0].bottom,selector+' should stack on small screens');
         }
       }
+      for (const selector of ['header .brand','header .contact','footer .footer-brand']) {
+        assert.ok(await page.locator(selector).isVisible(),selector+' should stay visible');
+      }
+      assert.ok(await page.locator('header .brand-logo').evaluate(el=>el.getBoundingClientRect().width)>=140);
       if (width===320) await audit('Mobile expanded');
     }
     await page.locator('#domain').evaluate(el=>{
@@ -148,14 +158,26 @@ async function run() {
     assert.equal(page.url(),origin+'/');
     assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]),[0,0,'']);
     assert.equal(await page.getAttribute('#assessment a','href'),'#help');
-    assert.equal(await page.getAttribute('#help .notice a','href'),'https://fiscalnode.co.uk/contact');
-    assert.equal(await page.locator('#help a[href^="mailto:"]').count(),2);
+    const enquiry = 'https://fiscalnode.co.uk/contact?product=email-checker#enquiry';
+    assert.equal(await page.getAttribute('#help .notice a','href'),enquiry);
+    assert.equal(await page.locator('a[href^="mailto:"]').count(),0);
+    for (const selector of ['header .contact','#help .quote','footer a[href*="/contact"]']) {
+      for(const link of await page.locator(selector).all()) assert.equal(await link.getAttribute('href'),enquiry);
+    }
+    for (const selector of ['header .brand','footer .footer-brand']) {
+      assert.equal(await page.getAttribute(selector,'href'),'https://fiscalnode.co.uk/');
+    }
     const routes = await page.locator('#help a').evaluateAll(links=>links.map(link=>link.href));
     assert.doesNotMatch(decodeURIComponent(routes.join(' ')),/first\.last|example\.(com|org)|reports@/);
     await page.click('#assessment a');
     assert.equal(page.url(),origin+'/#help');
     await page.locator('.questions summary').first().press('Enter');
     await audit('Help and FAQ');
+    // Intercept the fixed destination instead of sending a live contact request.
+    await page.route('https://fiscalnode.co.uk/contact?product=email-checker', route =>
+      route.fulfill({body:'<h1>Mock central contact destination</h1>',contentType:'text/html'}));
+    await page.click('#help .quote');
+    assert.equal(page.url(),enquiry);
     assert.deepEqual(errors,[]);
     assert.deepEqual(issues,[]);
     console.log('Stage 6 browser checks passed');

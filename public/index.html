@@ -5,7 +5,8 @@
 <meta name="msvalidate.01" content="87901E0B674D9F5551B3D206B7E51DB4" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://cloudflare-dns.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://cloudflare-dns.com; base-uri 'none'; form-action 'none'">
 <title>Free Email Security Checker – SPF, DKIM, DMARC &amp; MX | FiscalNode</title>
 <meta name="description" content="Check your domain’s SPF, DKIM, DMARC and MX records for free. Get plain-English advice on email impersonation and a printable report. No sign-up required.">
 <link rel="canonical" href="https://emailcheck.fiscalnode.co.uk/">
@@ -15,10 +16,13 @@
 <meta property="og:url" content="https://emailcheck.fiscalnode.co.uk/">
 <meta property="og:title" content="Free Email Security Checker | FiscalNode">
 <meta property="og:description" content="Could someone send email in your business’s name? Check SPF, DKIM, DMARC and MX records and get a free report.">
-<meta property="og:image" content="https://emailcheck.fiscalnode.co.uk/fn.png">
-<meta property="og:image:alt" content="FiscalNode">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="fn.png">
+<meta property="og:image" content="https://emailcheck.fiscalnode.co.uk/brand-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FiscalNode Email Security Checker — check your domain for free">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="fn.png" type="image/png">
 <link rel="stylesheet" href="site.css">
 <script defer src="dns.js"></script>
 <script defer src="checks.js"></script>
@@ -30,22 +34,37 @@
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
-<a class="brand" href="https://fiscalnode.co.uk/"><i></i>Fiscal<span>Node</span></a>
+<a class="brand" href="https://fiscalnode.co.uk/" aria-label="FiscalNode home"><img class="brand-logo" src="fiscalnode-logo-tm-colour.svg" alt="FiscalNode"><span>Home</span></a>
 <a class="about" href="#how">How it works</a>
 <a class="about" href="#help">Get help with fixes</a>
-<a class="contact" href="https://fiscalnode.co.uk/contact">Contact FiscalNode ↗</a>
+<a class="contact" href="https://fiscalnode.co.uk/contact?product=email-checker#enquiry">Contact form ↗</a>
 </nav></header>
 <main itemscope itemtype="https://schema.org/WebApplication">
-<meta itemprop="name" content="FiscalNode Email Security Checker">
+<meta itemprop="name" content="Email Security Checker, by FiscalNode">
 <meta itemprop="url" content="https://emailcheck.fiscalnode.co.uk/">
 <meta itemprop="applicationCategory" content="SecurityApplication">
 <meta itemprop="operatingSystem" content="Any">
 <meta itemprop="isAccessibleForFree" content="true">
-<section class="hero"><div class="wrap grid">
-<div>
-<strong>EMAIL SECURITY CHECKER</strong>
-<h1>Free email security <br><em>check for your domain</em></h1>
-<p itemprop="description">Could someone send email in your business’s name? Check your domain and get a printable report with practical next steps. No sign-up required.</p>
+<section class="hero">
+<svg class="hero-orbit" aria-hidden="true" focusable="false" viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke-linecap="round">
+ <path d="M300 43 A278 278 0 1 0 549 177" stroke="#0B5CE8" stroke-width="20"/>
+ <path d="M222 132 A183 183 0 1 0 474 237" stroke="#5AA2FF" stroke-width="12" opacity=".63"/>
+ <path d="M282 229 A101 101 0 1 0 400 275" stroke="#0B5CE8" stroke-width="9" opacity=".7"/>
+</g>
+<circle cx="549" cy="177" r="25" fill="#0B5CE8"/>
+<circle cx="474" cy="237" r="16" fill="#5AA2FF" opacity=".63"/>
+<circle cx="400" cy="275" r="11" fill="#0B5CE8" opacity=".7"/>
+</svg>
+<div class="wrap grid">
+<div class="hero-copy">
+<strong>EMAIL SECURITY CHECKER</strong><span class="hero-byline">by FiscalNode</span>
+<h1>Could someone send email <em>as your business?</em></h1>
+<p itemprop="description">Review your domain’s published email security settings and get a printable report with practical next steps. No sign-up required.</p>
+<p class="hero-note">Free web tool · no account required · DNS review, not a live delivery test.</p>
+</div>
+<div class="checker-card">
+<h2>Check email security</h2>
 <form autocomplete="off">
 <label for="domain">Domain, website or email address</label>
 <div class="box"><input id="domain" required spellcheck="false" autocapitalize="none" placeholder="example.com" aria-describedby="privacy error"><button>Check domain &nbsp; →</button></div>
@@ -59,24 +78,6 @@
 </form>
 <noscript>Enable JavaScript to look up a domain.</noscript>
 </div>
-<svg viewBox="0 0 420 360" aria-hidden="true" fill="none">
-<defs>
-<linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#498dff"/><stop offset="1" stop-color="#083dac"/></linearGradient>
-<linearGradient id="paper" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c4dcff"/></linearGradient>
-</defs>
-<circle cx="210" cy="180" r="151" fill="#e2eeff"/>
-<g stroke="#99bbef" stroke-width="1.5"><circle cx="210" cy="180" r="173" stroke-dasharray="4 7"/>
-<path d="M12 160h47l40 40m308-83h-53l-30 30M45 291h46l34-34"/></g>
-<g fill="#2569dc"><circle cx="12" cy="160" r="5"/><circle cx="407" cy="117" r="5"/><circle cx="45" cy="291" r="5"/></g>
-<g transform="rotate(-9 210 180)">
-<rect x="84" y="111" width="248" height="160" rx="19" fill="#b6cff5"/>
-<rect x="84" y="102" width="248" height="160" rx="19" fill="url(#paper)" stroke="#235bb8" stroke-width="3"/>
-<path d="M89 254l97-79h45l95 79" stroke="#80a8e7" stroke-width="3"/>
-<path d="M86 119q2-17 19-17h206q17 0 19 17L220 201q-12 9-24 0Z" fill="white" stroke="#235bb8" stroke-width="3"/>
-</g>
-<path d="M301 166q26 19 66 25v41q0 53-66 83-66-30-66-83v-41q40-6 66-25Z" fill="url(#blue)" stroke="white" stroke-width="6"/>
-<path d="M272 232l21 21 39-43" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
 </div></section>
 <section class="wrap" id="results" aria-labelledby="heading" tabindex="-1" hidden>
 <h2 id="heading"></h2><p id="status" role="status"></p><div id="assessment" hidden></div><div id="report-tools" hidden>
@@ -109,16 +110,14 @@
 <h2 id="help-title">Want help fixing your email settings?</h2>
 <p>The check and report are free. If you’d like a quote, choose the kind of support you need.</p>
 <div class="options">
-<!--email_off-->
 <div><h3>One-off email security review</h3>
 <p>We can identify which services send mail for your business, review your records and plan fixes around your existing email setup.</p>
-<a class="quote" href="mailto:hello@fiscalnode.co.uk?subject=Email%20security%20review%20quote&amp;body=Hello%20FiscalNode%2C%0D%0A%0D%0AI%20used%20the%20Email%20Security%20Checker.%20Could%20you%20quote%20for%20a%20review%20and%20any%20recommended%20fixes%3F">Email for a review quote</a></div>
+<a class="quote" href="https://fiscalnode.co.uk/contact?product=email-checker#enquiry">Request a review quote</a></div>
 <div><h3>Ongoing IT support</h3>
 <p>Talk to us about managing business email, Microsoft 365 and day-to-day support for your team.</p>
-<a class="quote" href="mailto:hello@fiscalnode.co.uk?subject=Ongoing%20IT%20support&amp;body=Hello%20FiscalNode%2C%0D%0A%0D%0AI%20found%20you%20through%20the%20Email%20Security%20Checker.%20Could%20we%20discuss%20ongoing%20IT%20support%20for%20our%20business%3F">Email about IT support</a></div>
-<!--/email_off-->
+<a class="quote" href="https://fiscalnode.co.uk/contact?product=email-checker#enquiry">Ask about IT support</a></div>
 </div>
-<p class="notice">These links open an editable email. Your domain and report aren’t included. Please leave out passwords and sign-in codes. No email app? <a href="https://fiscalnode.co.uk/contact">Contact FiscalNode online ↗</a></p>
+<p class="notice">Both options open the FiscalNode contact form with Email Security Checker preselected. No email app or account is needed. The checked domain and report are never carried into the form. Please leave out passwords and sign-in codes. <a href="https://fiscalnode.co.uk/contact?product=email-checker#enquiry">Open contact form ↗</a></p>
 </div>
 </section>
 <section class="wrap questions" aria-labelledby="questions-title">
@@ -136,6 +135,10 @@
 <a class="back" href="#domain">Check your email domain ↑</a>
 </section>
 </main>
-<footer><div class="wrap">FiscalNode Ltd · Wales, UK <a href="https://fiscalnode.co.uk/privacy">Privacy notice</a> <a href="https://fiscalnode.co.uk/">FiscalNode ↗</a></div></footer>
+<footer><div class="wrap">
+<a class="footer-brand" href="https://fiscalnode.co.uk/" aria-label="FiscalNode home"><img class="brand-logo" src="fiscalnode-logo-tm-reversed.svg" alt="FiscalNode"><span>FiscalNode home ↗</span></a>
+<div class="footer-links"><a href="https://fiscalnode.co.uk/contact?product=email-checker#enquiry">Contact form ↗</a><a href="https://fiscalnode.co.uk/privacy">Privacy notice</a></div>
+<small>FiscalNode Ltd · Wales, UK</small>
+</div></footer>
 <div id="print-report-body"></div>
 </body></html>

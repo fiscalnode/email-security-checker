@@ -11,7 +11,7 @@ const site = path.join(root,'public');
 const origin = 'https://emailcheck.fiscalnode.co.uk';
 const hash = data => createHash('sha256').update(data).digest('hex');
 const git = (...args) => execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
-const types = {'.txt':['text/plain'],'.xml':['application/xml','text/xml'],'.html':['text/html'],'.png':['image/png'],'.js':['text/javascript','application/javascript'],'.css':['text/css']};
+const types = {'.txt':['text/plain'],'.xml':['application/xml','text/xml'],'.html':['text/html'],'.png':['image/png'],'.svg':['image/svg+xml'],'.woff2':['font/woff2','application/font-woff2'],'.js':['text/javascript','application/javascript'],'.css':['text/css']};
 
 function inventory() {
   assert.ok(!fs.lstatSync(site).isSymbolicLink(),'Unexpected public directory link');
@@ -24,7 +24,7 @@ function inventory() {
     const name = path.join(site,file);
     const stat = fs.lstatSync(name);
     assert.ok(stat.isFile() && stat.size > 0 && stat.size <= 25*1024*1024,'Unexpected file or size: '+file);
-    assert.ok(file === '_headers' || (types[path.extname(file)] && /^[a-z0-9-]+\.[a-z]+$/.test(file)),
+    assert.ok(file === '_headers' || (types[path.extname(file)] && /^[a-z0-9-]+\.[a-z0-9]+$/.test(file)),
       'Unexpected asset: '+file);
     return {file,bytes:stat.size,sha256:hash(fs.readFileSync(name))};
   });
@@ -46,15 +46,7 @@ async function verify(files,request) {
       assert.equal(response.headers.get(key),value,'Review '+key+' for '+file);
     }
     const actual = hash(new Uint8Array(await response.arrayBuffer()));
-    if (file === 'index.html' && actual !== sha256) {
-      // Cloudflare consumes these two directives around the enquiry links.
-      const html = fs.readFileSync(path.join(site,file),'utf8');
-      assert.equal(hash(html),sha256,'Review changed local homepage');
-      const served = html.replace('<!--email_off-->','').replace('<!--/email_off-->','');
-      assert.equal(actual,hash(served),'Review changed content for '+file);
-    } else {
-      assert.equal(actual,sha256,'Review changed content for '+file);
-    }
+    assert.equal(actual,sha256,'Review changed content for '+file);
   }
 }
 

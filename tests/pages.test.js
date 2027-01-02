@@ -17,7 +17,7 @@ function fixture(change,visited=[]) {
     const pathname = new URL(url).pathname.slice(1);
     const file = pathname === 'release-check-missing-page' ? '404.html' : pathname || 'index.html';
     visited.push(file);
-    const mime = {'.txt':'text/plain','.xml':'application/xml','.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png'};
+    const mime = {'.txt':'text/plain','.xml':'application/xml','.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
     const response = new Response(fs.readFileSync(path.join(site,file)),
       {status:file==='404.html'?404:200,headers:{...headers,'Content-Type':mime[path.extname(file)]}});
     return change ? change(response) : response;
@@ -34,11 +34,10 @@ test('Pages verification flags changed assets, absent policy, wrong types and er
   await assert.rejects(verify(files,fixture(r=>{r.headers.set('Content-Type','text/plain');return r;})),/content type/);
   await assert.rejects(verify(files,fixture(()=>new Response(null,{status:503}))),/Unexpected response/);
 });
-test('Pages may consume only the two email protection comments',async ()=>{
+test('Pages must not alter the product-specific contact form links',async ()=>{
   const homepage = files.filter(f=>f.file==='index.html');
   const html = fs.readFileSync(path.join(site,'index.html'),'utf8');
-  const served = html.replace('<!--email_off-->','').replace('<!--/email_off-->','');
   const hosted = text=>fixture(r=>new Response(text,{headers:r.headers}));
-  await verify(homepage,hosted(served));
-  await assert.rejects(verify(homepage,hosted(served.replace('mailto:','invalid:'))),/changed content/);
+  await verify(homepage,hosted(html));
+  await assert.rejects(verify(homepage,hosted(html.replace('product=email-checker','product=invalid'))),/changed content/);
 });

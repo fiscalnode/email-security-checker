@@ -12,6 +12,10 @@ The site passed the local checks below. The owner controls deployment. Verify th
 - No document overflow at widths of 320, 375, 768, 1024 and 1440 CSS pixels. Offline checks also cover the fixed contact URL, browser storage, simulated clipboard rejection, technical details and untrusted text. The local Edge print smoke test uses synthetic records.
 - These checks do not certify WCAG compliance. Physical devices, assistive technology, non-Chromium engines and production DNS behaviour remain unverified.
 
+## Approved Design B follow-up
+
+The central form link is fixed to the product identifier, with no checker input or result data. The checker remains a static site with its existing no-submission CSP. Confirm the real central form independently before publishing. Branding uses the supplied local Poppins fonts, exact logo assets, cropped ring motif and dark hero. The checker remains fully functional and always free. Focused Design B verification (2027-01-02): 49 Node tests passed; Chromium 158 and axe-core 4.14.1 offline browser suite passed with no automated violations on initial, result, mobile expanded, failed lookup or help views (manual contrast review still required). Calculated hero copy contrast 8.05:1, white card text 5.66:1, input border 4.14:1. Desktop 1440 and mobile 375 screenshots reviewed; widths 320, 375, 768, 1024 and 1440 had no document overflow. Both local font weights loaded. All DNS and contact traffic intercepted; no live enquiry or lookup submitted.
+
 ## Repeat locally
 
 Run from the repository root with Node 24, Edge and Chrome installed. Keep all test-only dependencies under the ignored .local directory. The installation step needs package registry access only if the tools are missing.

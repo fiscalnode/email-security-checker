@@ -27,7 +27,7 @@ const reports = (() => {
     if (checks.some(check => check.retry)) blocks.push({heading:'Incomplete lookups',
       lines:['Some lookups failed. Retry the check before making changes.']});
     blocks.push({heading:'Scope',lines:[limit,'Public records alone cannot confirm delivery or signing of individual messages.',
-      'For help with your settings, visit https://fiscalnode.co.uk/contact']});
+      'For help with your settings, visit https://fiscalnode.co.uk/contact?product=email-checker#enquiry']});
     blocks.push({kind:'chapter',heading:'Individual checks · ' + domain,lines:[]});
     for (const check of checks) {
       blocks.push({kind:'check',heading:check.title + ' · ' + check.state,
